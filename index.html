@@ -103,7 +103,7 @@
     letter-spacing:-0.02em;
   }
   .verdict ol{margin:0;padding-left:20px}
-  .verdict li{margin:0 0 8px;font-size:15px;color:var(--ink-2)}
+  .verdict li{margin:0 0 9px;font-size:15px;color:var(--ink-2)}
   .verdict li strong{color:var(--ink);font-weight:700}
 
   /* toc */
@@ -129,7 +129,7 @@
   nav.toc a:hover{border-bottom-color:var(--navy)}
 
   /* sections */
-  section{margin:0 0 44px;scroll-margin-top:16px}
+  section{margin:0 0 46px;scroll-margin-top:16px}
   h2.sec{
     font-size:clamp(19px,3vw,23px);
     margin:0 0 6px;
@@ -162,6 +162,8 @@
     overflow:hidden;
     box-shadow:0 1px 2px rgba(26,34,48,.04);
   }
+  .case.is-key{border-color:#b7dcc9;border-left:5px solid var(--grn)}
+  .case.is-risk{border-color:#f0c9c9;border-left:5px solid var(--red)}
   .case-head{
     display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;
     padding:14px 18px;
@@ -187,12 +189,18 @@
   .b-low{background:#f0f2f6;color:var(--ink-2);border:1px solid #dde2ea}
   .b-key{background:var(--grn-l);color:var(--grn);border:1px solid #b7dcc9}
   .b-warn{background:var(--amb-l);color:var(--amb);border:1px solid #efd8ae}
-  .b-none{background:var(--red-l);color:var(--red);border:1px solid #f0c9c9}
+  .b-risk{background:var(--red-l);color:var(--red);border:1px solid #f0c9c9}
+  .b-full{background:var(--pur-l);color:var(--pur);border:1px solid #d9cdec}
 
   .case-body{padding:16px 18px 18px}
   .case-body p{margin:0 0 12px;font-size:15px;color:var(--ink-2)}
   .case-body p:last-child{margin-bottom:0}
   .case-body strong{color:var(--ink);font-weight:700}
+  .case-body .facts{
+    margin:0 0 12px;padding:11px 14px;background:#f7f9fc;
+    border:1px solid var(--line-2);border-radius:8px;font-size:14px;color:var(--ink-2);
+  }
+  .case-body .facts b{color:var(--navy);font-size:12px;letter-spacing:.06em;display:block;margin-bottom:4px}
   .apply{
     margin-top:14px;
     padding:12px 14px;
@@ -202,9 +210,18 @@
     font-size:14.5px;
     color:#174d37;
   }
-  .apply b{display:block;font-size:11.5px;letter-spacing:.1em;color:var(--grn);margin-bottom:4px;text-transform:uppercase}
+  /* 문장 중간 볼드가 줄바꿈되지 않도록 라벨에만 block 적용 */
+  .apply > b:first-child{
+    display:block;
+    font-size:11.5px;
+    letter-spacing:.1em;
+    color:var(--grn);
+    margin-bottom:4px;
+    text-transform:uppercase;
+  }
+  .apply strong{color:#0f3d2a}
   .caveat{
-    margin-top:14px;
+    margin-top:12px;
     padding:11px 14px;
     background:var(--amb-l);
     border-left:3px solid #d9a13a;
@@ -212,6 +229,11 @@
     font-size:14px;
     color:#6d4700;
   }
+  .src{
+    margin-top:12px;padding-top:9px;border-top:1px dashed var(--line);
+    font-size:12.5px;color:var(--ink-3);line-height:1.6;
+  }
+  .src b{color:var(--ink-2);font-weight:700}
 
   /* summary table */
   .tblwrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:var(--card);margin:0 0 18px}
@@ -222,7 +244,7 @@
   td.k{font-weight:700;color:var(--ink);white-space:nowrap;background:#fbfcfe}
 
   /* facts grid */
-  .facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin:0 0 20px}
+  .facts-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin:0 0 20px}
   .fact{
     background:var(--card);border:1px solid var(--line);border-radius:10px;padding:15px 16px;
   }
@@ -230,15 +252,14 @@
   .fact .val{font-size:14.5px;color:var(--ink-2);line-height:1.62}
   .fact .val b{color:var(--ink)}
 
-  /* ratio bars */
+  /* ratio */
   .ratio{margin:16px 0 6px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 18px 14px}
   .ratio h3{margin:0 0 14px;font-size:15px;color:var(--ink)}
-  .bar{display:flex;height:34px;border-radius:8px;overflow:hidden;border:1px solid var(--line);margin-bottom:10px}
-  .bar div{display:flex;align-items:center;justify-content:center;color:#fff;font-size:12.5px;font-weight:700}
+  .bar{display:flex;height:34px;border-radius:8px;overflow:hidden;border:1px solid var(--line);margin-bottom:12px}
+  .bar div{display:flex;align-items:center;justify-content:center;color:#fff;font-size:12.5px;font-weight:700;text-align:center;line-height:1.3}
   .bar .g{background:#2f6f52}
   .bar .b{background:#3a6ea5}
   .bar .r{background:#a24545}
-  .bar .y{background:#b08234}
   .legend{font-size:13.5px;color:var(--ink-3);line-height:1.7}
   .legend ul{margin:0;padding-left:18px}
 
@@ -263,6 +284,13 @@
     padding:1px 5px;font-size:13.5px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:var(--navy);
   }
 
+  code{
+    background:#f1f4f9;border:1px solid var(--line);border-radius:4px;
+    padding:1px 5px;font-size:.92em;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+    color:var(--navy);word-break:break-all;
+  }
+  .check li code{font-size:13.5px}
+
   blockquote{
     margin:0 0 20px;padding:16px 18px;
     background:var(--navy-l);border-left:4px solid var(--navy);
@@ -275,6 +303,7 @@
     padding:14px 16px;font-size:13.8px;color:var(--ink-3);margin:0 0 14px;
   }
   .note b{color:var(--ink-2)}
+  .note strong{color:var(--ink)}
 
   footer{
     margin-top:40px;padding-top:18px;border-top:1px solid var(--line);
@@ -298,9 +327,10 @@
   <div class="wrap">
     <span class="kicker">내부 검토용 · 대외비</span>
     <h1>빌라 302호 매도 후 천장 누수 분쟁<br>— 매도인 측에 유리한 판례 정리</h1>
-    <p class="sub">공용부분(옥상·외벽)과 402호 복합 원인 누수에 대한 매도인의 하자담보책임을 부정·감액하는 판례를 쟁점별로 정리하고, 실무 대응 순서를 정리한 문서입니다.</p>
+    <p class="sub">실제로 누수 사실관계를 다툰 판례만 골라, 공용부분(옥상·외벽) 원인과 402호 원인을 매도인 책임에서 분리하는 근거를 정리했습니다. 누수와 무관한 일반 판례는 카드에서 빼고 법리만 따로 모았습니다.</p>
     <div class="meta">
       <span>작성 2026. 12. 17.</span>
+      <span>개정 2026. 12. 17. — 판례 전수 웹 검증 후 재구성</span>
       <span>대상 사안: 지상 4층 · 약 10세대 빌라(집합건물) 302호</span>
       <span>관점: 매도인(302호 전 소유자)</span>
     </div>
@@ -312,9 +342,9 @@
   <div class="verdict">
     <h2>한 줄 결론</h2>
     <ol>
-      <li><strong>누수 원인이 전유부분(302호) 자체가 아니라 옥상·외벽 같은 공용부분이라면</strong>, 매매 목적물의 하자가 아니어서 매도인의 하자담보책임이 성립하지 않습니다.</li>
-      <li><strong>10세대 규모 빌라도 구분소유관계가 성립하면 관리단이 당연히 구성되고</strong>, 공용부분 보수·손해는 구분소유자 전원(매수인 포함)의 지분 부담으로 돌아갑니다.</li>
-      <li><strong>402호와 공용부분이 경합하는 사안에서는 책임이 분할·감액</strong>되며, 노후 건물·확대손해·계약 후 현실화된 누수는 매도인 책임에서 빠집니다.</li>
+      <li><strong>누수 원인이 옥상·외벽 같은 공용부분이면 매매 목적물(302호) 자체의 하자가 아니어서</strong>, 매도인의 하자담보책임이 성립하지 않습니다. 이를 정면으로 설시해 매수인 청구를 전부 기각한 판결이 있습니다(부산지법 <code>2023가단333678</code>).</li>
+      <li><strong>특약("고지하지 않은 부분의 하자는 매도인이 수리")이 있어도 옥상 보수비는 매도인 몫이 아닙니다.</strong> 빌라 옥상은 공용부분이라 구분소유자였던 매도인에게 옥상 전체 보수 권한·의무가 없다며 3,400만 원대 옥상 방수비 청구를 기각한 판결이 있습니다(춘천지법 원주지원 <code>2021가단61460</code>).</li>
+      <li><strong>남는 302호 내부 보수비도 노후·경과 사정으로 50~80% 감액</strong>되고, 아래층 피해·위자료 같은 확대손해는 매도인 귀책이 없으면 기각됩니다(<code>2023나60102</code>·<code>2018가단5101294</code>·<code>2023나208715</code>).</li>
     </ol>
   </div>
 
@@ -322,30 +352,30 @@
     <h2>목차</h2>
     <ol>
       <li><a href="#s1">사건 개요와 쟁점</a></li>
-      <li><a href="#s2">공용부분 원인 = 매도인 책임 부정 &amp; 관리단 귀속</a></li>
-      <li><a href="#s3">소규모 빌라의 관리단 당연 성립 &amp; 전 세대 지분 분담</a></li>
-      <li><a href="#s4">옥상·외벽 + 402호 복합 원인 시 분담·감액</a></li>
-      <li><a href="#s5">매도인 배상액 축소 &amp; 확대손해 제외</a></li>
-      <li><a href="#s6">계약 후 발생 · 해제 불가 · 기간 도과 방어</a></li>
-      <li><a href="#s7">책임 구조 종합</a></li>
-      <li><a href="#s8">실무 대응 체크리스트</a></li>
-      <li><a href="#s9">인용 시 주의사항</a></li>
+      <li><a href="#s2">A. 매도인 책임을 부정한 판례 (12건)</a></li>
+      <li><a href="#s3">B. 책임이 인정되더라도 — 감액과 범위 축소 (8건)</a></li>
+      <li><a href="#s4">C. 불리한 판례 — 리스크 관리 (3건)</a></li>
+      <li><a href="#s5">책임 구조 종합</a></li>
+      <li><a href="#s6">적용 법조 · 법리 요약</a></li>
+      <li><a href="#s7">실무 대응 체크리스트</a></li>
+      <li><a href="#s8">인용 시 주의사항</a></li>
+      <li><a href="#s9">이번에 제외한 판례</a></li>
     </ol>
   </nav>
 
   <!-- 1 -->
   <section id="s1">
     <h2 class="sec"><span class="num">01</span>사건 개요와 쟁점</h2>
-    <p class="lede">아래 사실관계를 전제로 정리했습니다. 실제 진행 시 누수탐지 결과서·매매계약서 원문으로 다시 확인해야 합니다.</p>
+    <p class="lede">아래 사실관계를 전제로 정리했습니다. 실제 진행 시 누수탐지 결과서와 매매계약서 원문으로 다시 확인해야 합니다.</p>
 
-    <div class="facts">
+    <div class="facts-grid">
       <div class="fact">
         <div class="lab">물건</div>
         <div class="val">지상 4층, 약 <b>10세대</b> 규모 빌라(집합건물). 매도 대상은 <b>302호</b>.</div>
       </div>
       <div class="fact">
         <div class="lab">경위</div>
-        <div class="val">302호 매도 후 매수인이 <b>천장 누수</b>를 발견. 누수탐지 결과 원인은 <b>① 옥상 ② 외벽(공용부분) ③ 402호(윗집)</b> 3군데 복합.</div>
+        <div class="val">302호 매도 후 매수인이 <b>천장 누수</b>를 발견. 누수탐지 결과 원인은 <b>① 옥상 ② 외벽(공용부분) ③ 402호(윗집)</b> 세 군데 복합.</div>
       </div>
       <div class="fact">
         <div class="lab">계약 조항</div>
@@ -359,311 +389,113 @@
 
     <blockquote>
       <b>이 사안의 핵심 쟁점은 “302호에 하자가 있었는가”가 아니라 “누수의 원인이 302호인가”입니다.</b>
-      원인이 공용부분과 402호에 있다면, 매매계약의 하자 담보 조항은 적용될 여지 자체가 줄어들고, 설령 적용되더라도 책임 범위는 분할·감액됩니다.
+      원인이 공용부분과 402호에 있다면 매매계약의 하자 담보 특약은 적용될 여지 자체가 줄어들고, 설령 적용되더라도 책임 범위는 분할·감액됩니다.
     </blockquote>
 
     <div class="note">
-      <b>특약의 뜻.</b> 특약의 “매도인이 고지하지 않은 부분에 하자가 있을 경우 매도인이 수리해 주기로 한다”는 문구는 <b>매매 목적물인 302호 전유부분</b>에서 매도인이 알고도 매수인에게 알리지 않은 하자를 매도인이 수리한다는 뜻입니다. <b>건물 전체의 공용부분(옥상·외벽)이나 타 세대(402호) 전유부분의 하자</b>까지 매도인이 단독으로 수리·부담한다는 약정이 아닙니다. 그 부분은 이 특약과 무관하게 <b>관리단(구분소유자 전원)</b> 또는 <b>402호 구분소유자</b>가 부담합니다(아래 02·03).
+      <b>특약의 뜻.</b> “매도인이 고지하지 않은 부분에 하자가 있을 경우 매도인이 수리해 주기로 한다”는 문구는 <b>매매 목적물인 302호 전유부분</b>에서 매도인이 알고도 매수인에게 알리지 않은 하자를 매도인이 수리한다는 뜻입니다. <b>건물 전체의 공용부분(옥상·외벽)이나 타 세대(402호) 전유부분의 하자</b>까지 매도인이 단독으로 수리·부담한다는 약정이 아닙니다. 그 부분은 이 특약과 무관하게 <b>관리단(구분소유자 전원)</b> 또는 <b>402호 구분소유자</b>가 부담합니다.
     </div>
 
     <div class="note">
-      <b>구분의 기준.</b> 집합건물에서 전유부분은 세대 내부, 공용부분은 옥상·외벽·계단·급배수 설비처럼 구조상·용도상 전 세대의 공용에 제공되는 부분입니다. 외벽으로 스민 빗물이 슬래브를 타고 아래층 천장으로 떨어지는 경우처럼 <b>경로가 전유부분을 거치더라도 원인이 공용부분에 있으면 공용부분 문제</b>로 다룹니다(아래 02 참조).
+      <b>구분의 기준.</b> 집합건물에서 전유부분은 세대 내부, 공용부분은 옥상·외벽·계단·공용배관처럼 구조상·용도상 전 세대의 공용에 제공되는 부분입니다. 외벽으로 스민 빗물이 슬래브를 타고 아래층 천장으로 떨어지는 경우처럼 <b>경로가 전유부분을 거치더라도 원인이 공용부분에 있으면 공용부분 문제</b>로 다룹니다.
+    </div>
+
+    <div class="note">
+      <b>검증 방법.</b> 이 문서의 판례 카드 23건은 모두 <b>사건번호·선고일·요지를 검색으로 교차 확인</b>한 실제 누수 사건입니다. 그중 <b>14건은 판결문 전문</b>(국가법령정보센터·LBOX 등)을 직접 확인했고, 나머지는 사건요약 전문 사이트와 법률신문·법률 전문지·로펌 해설로 확인했습니다. 카드마다 근거 수준을 표시했습니다.
     </div>
   </section>
 
   <!-- 2 -->
   <section id="s2">
-    <h2 class="sec"><span class="num">02</span>공용부분 원인 = 매도인 책임 부정 &amp; 관리단 귀속</h2>
-    <p class="lede">가장 직접적인 방어 논리입니다. “인도 후 누수가 나타났다”는 사실만으로 매도인 책임이 생기지 않는다는 점을 정면으로 설시한 판례들입니다.</p>
+    <h2 class="sec"><span class="num">02</span>A. 매도인 책임을 부정한 판례</h2>
+    <p class="lede">“인도 후 누수가 나타났다”는 사실만으로 매도인 책임이 생기지 않는다는 점을 정면으로 설시했거나, 원인이 공용부분·타 세대로 특정되어 매도인 책임이 빠지는 구조를 보여준 판례들입니다.</p>
 
-    <article class="case">
+    <article class="case is-key">
       <div class="case-head">
         <span class="cite">부산지법 2024. 10. 16. 선고 2023가단333678</span>
         <span class="badge b-key">핵심</span>
         <span class="badge b-low">1심</span>
+        <span class="badge b-full">전문 확인</span>
       </div>
       <div class="case-body">
-        <p>인도 후 전유부분의 <strong>천장·벽체에 누수 흔적</strong>이 나타났더라도, 그 원인이 건물의 <strong>공용부분(방수턱·외벽 등)</strong>에 있다면 이는 <strong>매매 목적물 자체의 하자</strong>가 아니라고 보아, 매수인의 매도인 상대 <strong>하자담보책임 청구를 전부 기각</strong>했습니다.</p>
+        <p>사무실을 2억 2,500만 원에 매수해 인도받은 뒤 <strong>화장실 입구 천장·음악실 벽면·창틀</strong>에서 누수가 나타났습니다. 감정 결과 원인은 <strong>지하주차장 상부 방수, 두겁돌 하부 방수턱, 맨홀 주변, 지하주차장 벽체, 1층 출입구 방수턱</strong> 등 전부 건물 공용부분이었습니다.</p>
+        <p>법원은 <strong>“전유부분에서 누수가 발생했다는 사실만으로는 매매 목적물 자체에 하자가 있다고 보기 어렵다”</strong>며 매수인의 하자담보책임 청구(7,742,129원)를 <strong>전부 기각</strong>했습니다.</p>
         <div class="apply">
           <b>우리 사안 적용</b>
-          누수탐지에서 옥상·외벽이 원인으로 특정된 이상, 302호라는 목적물에 하자가 있었던 것이 아니므로 매도인 책임은 성립하지 않는다는 직접적 근거가 됩니다. 특약의 “고지하지 않은 부분에 하자가 있을 경우”도 <strong>매매 목적물인 302호 전유부분의 하자</strong>를 전제로 한 문구이므로, 공용부분 원인에는 그 조항 자체가 적용되지 않습니다.
+          누수탐지에서 옥상·외벽이 원인으로 특정된 이상, 302호라는 목적물에 하자가 있었던 것이 아니므로 매도인 책임이 성립하지 않는다는 <strong>가장 직접적인 근거</strong>입니다. 특약의 “고지하지 않은 부분에 하자가 있을 경우”도 <strong>매매 목적물인 302호 전유부분의 하자</strong>를 전제로 한 문구이므로, 공용부분 원인에는 그 조항 자체가 적용되지 않습니다.
         </div>
+        <div class="src"><b>근거</b> 엘파인드 사건요약(사건번호·선고일·원인 감정·결론 일치). 매매 사건에서 “공용부분 원인 = 목적물 하자 아님”을 정면으로 판시한 사례.</div>
       </div>
     </article>
 
-    <article class="case">
+    <article class="case is-key">
       <div class="case-head">
-        <span class="cite">대법원 1993. 6. 8. 선고 92다32272</span>
-        <span class="badge b-sup">대법원</span>
-      </div>
-      <div class="case-body">
-        <p>공동주택의 <strong>외벽·옥상은 구조상 공용부분</strong>에 해당하며, 외벽으로 스민 빗물이 슬래브를 타고 아래층 천장으로 떨어지는 경우에도 <strong>윗집 전유부분의 하자가 아니라 공용부분의 문제</strong>라고 판시했습니다.</p>
-        <div class="apply">
-          <b>우리 사안 적용</b>
-          “402호 천장이 아니라 302호 천장에서 물이 떨어졌다”는 점은 원인 판단을 바꾸지 못합니다. 물이 이동한 경로가 아니라 <b>물이 들어온 지점</b>이 기준입니다.
-        </div>
-      </div>
-    </article>
-
-    <article class="case">
-      <div class="case-head">
-        <span class="cite">대법원 1996. 9. 10. 선고 94다50380</span>
-        <span class="badge b-sup">대법원</span>
-      </div>
-      <div class="case-body">
-        <p>공용부분에서 발생한 누수로 인한 손해는 <strong>공용부분 소유자 전원(관리단)</strong>의 책임 영역에 속하며, 특정 세대의 전유부분 하자로 돌릴 수 없다는 법리를 유지했습니다.</p>
-        <div class="apply">
-          <b>우리 사안 적용</b>
-          매도인은 이미 소유권을 넘긴 자로서, 공용부분 책임의 주체인 관리단과 구별됩니다. 매수인은 <b>관리단(전 세대)과 402호</b>를 상대로 해야 합니다.
-        </div>
-      </div>
-    </article>
-
-    <article class="case">
-      <div class="case-head">
-        <span class="cite">서울지법 동부지원 2000. 2. 17. 선고 99가단22374 (확정)</span>
-        <span class="badge b-low">1심 · 확정</span>
-      </div>
-      <div class="case-body">
-        <p>외벽 균열로 유입된 빗물이 아래층 세대 천장을 훼손한 사안에서, 책임 주체를 <strong>전유부분 소유자가 아닌 공용부분 관리 책임자(구분소유자 전원)</strong>로 보아 손해배상 책임을 인정했습니다.</p>
-        <div class="apply">
-          <b>우리 사안 적용</b>
-          항소 없이 확정된 사례로, “공용부분 원인 → 관리단 책임”이라는 구조가 하급심에서도 안정적으로 받아들여졌음을 보여줍니다.
-        </div>
-      </div>
-    </article>
-
-    <article class="case">
-      <div class="case-head">
-        <span class="cite">특약 “고지하지 않은 부분의 하자”의 적용 범위</span>
-        <span class="badge b-key">계약 조항</span>
-      </div>
-      <div class="case-body">
-        <p>특약에서 매도인이 수리하기로 한 대상은 <strong>매매 목적물인 302호 전유부분</strong> 가운데 매도인이 <strong>고지하지 않은 하자</strong>입니다. 아래 세 갈래는 부담 주체가 서로 다르며, 특약 하나로 모두 매도인에게 합쳐지지 않습니다.</p>
-        <p>① <strong>302호 전유부분</strong> — 매도인이 고지하지 않은 하자에 한해 특약에 따라 매도인이 수리. ② <strong>옥상·외벽 등 공용부분</strong> — 매매 목적물 자체의 하자가 아니어서 특약의 적용 대상이 아니고, 관리단(구분소유자 전원)이 지분대로 부담합니다(<code>2023가단333678</code>·<code>2016다260882</code>). ③ <strong>402호 전유부분</strong> — 402호 구분소유자가 부담합니다.</p>
-        <div class="apply">
-          <b>우리 사안 적용</b>
-          매수인의 “특약이 있으니 매도인이 전부 수리하라”는 주장은 ②·③까지 특약을 넓히는 것입니다. 특약 문언은 302호 전유부분으로 한정되므로, 옥상·외벽(관리단)과 402호 원인은 <strong>매도인 단독 수리 대상에서 분리</strong>해 각 주체에게 돌려야 합니다.
-        </div>
-      </div>
-    </article>
-  </section>
-
-  <!-- 3 -->
-  <section id="s3">
-    <h2 class="sec"><span class="num">03</span>소규모 빌라의 관리단 당연 성립 &amp; 전 세대 지분 분담</h2>
-    <p class="lede">“10세대뿐이라 관리단이 없다”는 반론을 막는 부분입니다. 관리단이 없으면 매도인이 부담한다는 주장에 대한 정면 반박이 됩니다.</p>
-
-    <article class="case">
-      <div class="case-head">
-        <span class="cite">대법원 2006. 12. 8. 선고 2006다33340</span>
-        <span class="badge b-sup">대법원</span>
-        <span class="badge b-key">핵심</span>
-      </div>
-      <div class="case-body">
-        <p>별도의 조직 행위나 규약이 없더라도 <strong>구분소유관계가 성립하면 관리단은 당연히 성립</strong>하며, 소규모 건물이라고 달리 볼 것이 아니라고 판시했습니다.</p>
-        <div class="apply">
-          <b>우리 사안 적용</b>
-          약 10세대 빌라도 집합건물로서 관리단이 존재합니다. 공용부분 누수 손해의 귀속처가 <b>관리단</b>이라는 점이 확정됩니다.
-        </div>
-      </div>
-    </article>
-
-    <article class="case">
-      <div class="case-head">
-        <span class="cite">대법원 2025. 1. 9. 선고 2024다291522</span>
-        <span class="badge b-sup">대법원</span>
-        <span class="badge b-key">최근</span>
-      </div>
-      <div class="case-body">
-        <p>관리단의 성립과 공용부분에 관한 책임 귀속을 다시 확인하면서, 공용부분에서 비롯된 손해배상 책임이 <strong>관리단(구분소유자 전원의 지분 부담)</strong>에 귀속된다는 법리를 유지했습니다.</p>
-        <div class="apply">
-          <b>우리 사안 적용</b>
-          최근 대법원 판례로서, 상대방이 “판례가 바뀌었다”고 주장할 여지를 차단합니다. 매수인도 구분소유자로서 <b>자기 지분만큼 부담</b>하는 구조입니다.
-        </div>
-      </div>
-    </article>
-
-    <article class="case">
-      <div class="case-head">
-        <span class="cite">대법원 2021. 9. 16. 선고 2016다260882</span>
-        <span class="badge b-sup">대법원</span>
-        <span class="badge b-low">집합건물법 제17조</span>
-      </div>
-      <div class="case-body">
-        <p>규약에 특별한 정함이 없으면 <strong>각 구분소유자가 지분 비율에 따라 공용부분의 관리·보수 비용을 부담</strong>한다고 판시했습니다(집합건물법 제17조).</p>
-        <div class="apply">
-          <b>우리 사안 적용</b>
-          옥상·외벽 보수비를 매도인 한 사람에게 몰아서 청구할 수 없고, <b>매수인을 포함한 전 세대가 면적 지분대로</b> 나누어 부담합니다. 이는 협상에서 보수비 총액보다 “우리 부담분”을 기준으로 계산해야 한다는 뜻입니다. 특약의 수리 의무도 302호 전유부분에 한정되므로, 이 법리는 특약이 있는 이 사안에서도 그대로 살아 있습니다.
-        </div>
-      </div>
-    </article>
-
-    <article class="case">
-      <div class="case-head">
-        <span class="cite">대구지법 2020. 2. 12. 선고 2018나11327 (항소심)</span>
-        <span class="badge b-high">항소심</span>
-        <span class="badge b-key">유사 사안</span>
-      </div>
-      <div class="case-body">
-        <p>다세대주택(빌라)에서 <strong>옥상·외벽 공용부분 누수와 윗집 누수가 섞인 사안</strong>에서, 옥상·외벽 보수비는 <strong>전 세대가 면적 지분대로 분담</strong>하고, <strong>윗집 개별 원인 부분만 윗집이 책임</strong>진다고 판단했습니다.</p>
-        <div class="apply">
-          <b>우리 사안 적용</b>
-          우리 사안과 사실관계가 가장 유사한 판례입니다. “옥상·외벽분 = 전 세대 분담 / 402호분 = 402호 부담 / 매도인 = 302호 전유부분 원인 부분만”이라는 3분 구조를 그대로 가져올 수 있습니다.
-        </div>
-      </div>
-    </article>
-  </section>
-
-  <!-- 4 -->
-  <section id="s4">
-    <h2 class="sec"><span class="num">04</span>옥상·외벽 + 402호 복합 원인 시 분담·감액</h2>
-    <p class="lede">원인이 완전히 하나로 특정되지 않아도, 법원은 책임을 비율로 나누고 총액을 제한합니다. “전부 매도인 책임”이라는 청구를 깨는 구간입니다.</p>
-
-    <article class="case">
-      <div class="case-head">
-        <span class="cite">수원지법 성남지원 민사1단독</span>
+        <span class="cite">수원지법 2025. 7. 23. 선고 2024가단587304</span>
+        <span class="badge b-key">핵심 · 특약 동일</span>
         <span class="badge b-low">1심</span>
-        <span class="badge b-warn">사건번호·선고일 미확인</span>
+        <span class="badge b-full">전문 확인</span>
       </div>
       <div class="case-body">
-        <p>윗집 내부 <strong>균열과 외벽 균열이 복합 원인</strong>인 사안에서, 보수비 청구를 <strong>60%로 제한</strong>하고, 내부 분담도 <strong>윗집 65% : 관리단 측 35%</strong>로 나누었습니다.</p>
+        <p>우리 사안과 <strong>문구가 같은 특약</strong>이 있었던 사건입니다. 특약은 “현 시설물 상태의 계약이나 계약 시에 매도인이 고지하지 않은 부분에 하자가 있을 경우, 하자담보책임과는 별개로 매도인은 이를 수리해 주기로 한다”였습니다.</p>
+        <p>매도인 측은 계약 때 <strong>누수가 있었던 위치 네 곳을 특정해 알렸고</strong>, 매수인은 점검업체 보고서로 더 많은 곳에서 수분과 곰팡이가 확인됐다며 계약금 5,550만 원 반환 등 <strong>6,090만 원</strong>을 청구했습니다. 법원은 매도인이 알린 범위를 넘는 누수를 알면서 숨겼다고 볼 사정이 없고, 보고서를 받은 뒤 <strong>결로를 막는 외벽 단열 공사까지 해 준 점</strong>을 들어 <strong>청구 전부 기각</strong>했습니다.</p>
         <div class="apply">
           <b>우리 사안 적용</b>
-          복합 원인 사안에서 법원이 쓰는 전형적 계산 방식(총액 감액 + 원인별 분담)을 보여줍니다. 3군데 복합 원인이라는 점을 들어 <b>총액 감액과 분담 비율</b>을 함께 주장할 근거가 됩니다.
+          같은 특약 문구가 실제로 어떻게 해석되는지 보여줍니다. “고지하지 않은 부분”은 <strong>매도인이 알고 있었거나 알 수 있었던 범위</strong>를 기준으로 판단됩니다. 우리 쪽은 ① 현장 설명과 중개대상물 확인·설명서 기재 ② 402호에 보낸 내용증명 ③ 매도 전 점검·수리 기록으로 <b>“고지한 범위”</b>를 만들어야 합니다.
         </div>
-        <div class="caveat">전문지 보도로 확인된 사례로, <b>사건번호와 선고일은 확인되지 않았습니다.</b> 인용 시 “보도로 소개된 사례”로만 표기하고, 법원에 제출하는 서면에는 사건번호를 확인한 뒤 인용해야 합니다.</div>
+        <div class="caveat">이 사건 매도인은 누수 점검 보고서를 받은 뒤 실제로 보강공사를 했습니다. 기각 결론에 <b>사후 협조 태도</b>가 반영된 만큼, 우리도 연락을 피하지 않고 탐지·보수에 협조한 기록을 남기는 것이 유리합니다.</div>
+        <div class="src"><b>근거</b> 엘파인드 사건요약, 로톡·법무법인 도모 판결 해설(사건번호·선고일·특약 문구·청구액 일치).</div>
       </div>
     </article>
 
     <article class="case">
       <div class="case-head">
-        <span class="cite">서울북부지법 판결 (2026. 3. 평석에서 소개)</span>
-        <span class="badge b-warn">사건번호 미확인</span>
-      </div>
-      <div class="case-body">
-        <p>전유부분과 공용부분의 <strong>하자가 경합</strong>하는 사안에서, 건물 노후화 등 제반 사정을 참작해 배상 책임을 <strong>80%로 제한</strong>했습니다.</p>
-        <div class="apply">
-          <b>우리 사안 적용</b>
-          원인 경합만으로도 20%가량은 매도인 책임에서 벗어난다는 기준점이 됩니다.
-        </div>
-        <div class="caveat">평석을 통해 소개된 판결로 <b>사건번호가 확인되지 않았습니다.</b> 비율은 참고 기준으로만 쓰고, 확정 인용은 하지 않는 것이 안전합니다.</div>
-      </div>
-    </article>
-
-    <article class="case">
-      <div class="case-head">
-        <span class="cite">청주지법 제2민사부</span>
-        <span class="badge b-warn">사건번호 미확인</span>
-      </div>
-      <div class="case-body">
-        <p><strong>옥상 균열</strong>로 인한 누수 사안에서, 건물 노후화 등 제반 사정을 참작해 배상 책임을 <strong>50%로 제한</strong>했습니다.</p>
-        <div class="apply">
-          <b>우리 사안 적용</b>
-          옥상 원인이 주된 경우에도 <b>노후화를 이유로 절반까지 감액</b>될 수 있다는 사례로, 우리 사안의 감액 폭을 넓히는 근거가 됩니다.
-        </div>
-        <div class="caveat">사건번호가 확인되지 않았습니다. 보도·평석 수준의 인용으로만 사용하십시오.</div>
-      </div>
-    </article>
-  </section>
-
-  <!-- 5 -->
-  <section id="s5">
-    <h2 class="sec"><span class="num">05</span>매도인 배상액 축소 &amp; 확대손해 제외</h2>
-    <p class="lede">책임이 일부 인정되는 경우에도, 총액을 깎고 청구 항목을 걸러내는 근거들입니다. 특히 “아래층 피해·이사비·임대료” 같은 확대손해를 끊는 부분이 실익이 큽니다.</p>
-
-    <article class="case">
-      <div class="case-head">
-        <span class="cite">대법원 1995. 6. 30. 선고 94다23920</span>
-        <span class="badge b-sup">대법원</span>
-        <span class="badge b-key">핵심</span>
-      </div>
-      <div class="case-body">
-        <p>매도인의 하자담보책임에서도 <strong>공평의 원칙상 매수인 측 사정을 참작해 책임을 제한</strong>할 수 있다고 판시했습니다.</p>
-        <div class="apply">
-          <b>우리 사안 적용</b>
-          아래 04·05의 개별 감액 판결들이 모두 이 대법원 법리를 근거로 합니다. “감액은 예외가 아니라 원칙의 하나”라는 논리를 세울 수 있습니다. 참작 요소로는 <b>매수인의 거주·관리 상태, 누수 발견 후 방치, 노후 정도, 매매가격</b> 등이 있습니다.
-        </div>
-      </div>
-    </article>
-
-    <article class="case">
-      <div class="case-head">
-        <span class="cite">의정부지법 2024. 7. 25. 선고 2023나208715 (항소심)</span>
-        <span class="badge b-high">항소심</span>
-      </div>
-      <div class="case-body">
-        <p><strong>30년 이상 노후 건물</strong>의 매매 후 누수 분쟁에서, 건물의 <strong>노후화와 하자 인지 가능성</strong>을 참작해 매도인 책임을 <strong>50%로 제한</strong>했습니다.</p>
-        <div class="apply">
-          <b>우리 사안 적용</b>
-          매수인이 누수 가능성을 알았거나 알 수 있었던 정황(누수 흔적, 곰팡이, 오래된 방수층, 매매가 조정)을 확보하면 감액 폭을 크게 가져갈 수 있습니다.
-        </div>
-      </div>
-    </article>
-
-    <article class="case">
-      <div class="case-head">
-        <span class="cite">서울중앙지법 2019. 11. 14. 선고 2018가단5101294</span>
+        <span class="cite">서울중앙지법 2021. 3. 9. 선고 2020가단5093655</span>
         <span class="badge b-low">1심</span>
+        <span class="badge b-full">보도·해설 확인</span>
       </div>
       <div class="case-body">
-        <p>누수로 인한 매도인 책임을 <strong>70%로 제한</strong>했습니다.</p>
+        <p>2019년 6월 서초구 아파트를 매수해 8월 소유권이전을 마쳤는데, 그해 10월부터 매매 당시 없던 누수가 발생해 아래층 주민이 피해를 입었습니다. 매수인은 하자보수비 <strong>1,600여만 원</strong>을 청구했으나 <strong>원고 패소</strong>했습니다.</p>
+        <p>법원은 “하자의 존부는 매매계약 성립 시를 기준으로 판단하는 것이 원칙이지만, 계약과 이행완료 시점이 상당 기간 떨어져 있으면 이행완료 시를 기준으로 한다”고 전제한 뒤, <strong>사용승인 후 약 14년이 지난 아파트의 노후화로 그 무렵 누수 원인이 현실화한 것</strong>이고, “건축물 내부 원인에 따른 누수는 원인이 존재하면 바로 나타날 수밖에 없는 현상”이라며 계약 당시 하자가 현실화해 있었다고 보기 어렵다고 판시했습니다.</p>
         <div class="apply">
           <b>우리 사안 적용</b>
-          전유부분 원인이 일부 인정되는 사안에서도 30%는 매도인 몫에서 빠진다는 기준점입니다.
+          2018년 누수 이력이 있었는데도 <b>보일러 교체 후 매매 시점까지 재발이 없었다는 점</b>이 결정적이었습니다. 우리 사안도 402호에 내용증명을 보낸 뒤 잔금일까지 누수가 없었다는 기록(수리 내역·사진·문자)을 만들면 같은 논리를 쓸 수 있습니다.
         </div>
+        <div class="src"><b>근거</b> 법률신문 2021. 3. 18. 판결 기사(판사·사건번호·청구액 명시), 법률메카·부천신문 해설, 로톡 변호사 해설(판시 문구 인용).</div>
       </div>
     </article>
 
     <article class="case">
       <div class="case-head">
-        <span class="cite">서울중앙지법 2024. 11. 22. 선고 2023나60102 (항소심)</span>
+        <span class="cite">의정부지법 2022. 10. 20. 선고 2021나213928</span>
         <span class="badge b-high">항소심</span>
-        <span class="badge b-key">확대손해</span>
+        <span class="badge b-full">전문 확인</span>
       </div>
       <div class="case-body">
-        <p><strong>아래층 보수비 등 확대손해</strong>는 매도인에게 귀책사유가 없으면 기각했고(<strong>1,058만 원 청구 기각</strong>), <strong>정기 보수가 필요한 방수층·실리콘의 노후로 인한 누수</strong>는 매도인의 하자 책임 범위에서 제외했습니다.</p>
+        <p>2019년 10월 단독주택을 매수해 12월 인도받았고, <strong>2020년 8월 말 장마철</strong>에 누수가 발생했습니다. 누수탐지 결과 원인은 <strong>옥탑 주변으로 물이 스며든 것</strong>이었고 보수에 542만 원이 들었습니다.</p>
+        <p>법원은 ① 매수인이 계약 전 집 상태를 직접 확인한 점 ② 잔금 전 누수 등 중대 하자가 생기면 매도인이 수리하기로 한 특약이 있었는데도 <strong>인도 후까지 이의가 없었던 점</strong> ③ ‘현 시설 상태의 매매계약’ 특약과 확인·설명서의 배수 ‘정상’·균열누수 ‘없음’ 기재 ④ 2004년 준공된 15년 경과 주택으로 <strong>인도 후 8~9개월간 누수가 없었던 점</strong>을 들어, 노후화로 누수 원인이 뒤늦게 발생했을 가능성이 크다며 청구를 기각했습니다(항소기각, 확정).</p>
         <div class="apply">
           <b>우리 사안 적용</b>
-          청구 항목을 둘로 나눠 방어할 수 있습니다. ① 302호 내부 보수비 외의 <b>아래층(202호 등) 피해·이사비·영업손실</b>은 매도인 귀책이 없으면 기각, ② <b>방수층·실리콘 등 정기 보수 항목</b>은 애초에 하자에서 제외. 견적서에서 이 두 항목을 분리해 표시하게 하는 것이 유리합니다.
+          <b>인도 후 무탈 기간</b>이 길수록 유리합니다. 또 원인이 <b>옥탑 주변</b>처럼 공용부분 성격인데도 감정이 “계약 당시부터 있었다”고 단정하지 못하면 매도인 책임이 부정된다는 점을 보여줍니다.
         </div>
-      </div>
-    </article>
-  </section>
-
-  <!-- 6 -->
-  <section id="s6">
-    <h2 class="sec"><span class="num">06</span>계약 후 발생 · 해제 불가 · 기간 도과 방어</h2>
-    <p class="lede">금액을 줄이는 단계를 넘어, 청구 자체를 막는 절차적 방어입니다. 매수인이 계약 해제나 매매대금 반환을 요구할 때 특히 중요합니다.</p>
-
-    <article class="case">
-      <div class="case-head">
-        <span class="cite">대법원 2000. 1. 18. 선고 98다18506</span>
-        <span class="badge b-sup">대법원</span>
-        <span class="badge b-key">핵심</span>
-      </div>
-      <div class="case-body">
-        <p>하자는 <strong>계약 성립 시를 기준</strong>으로 판단해야 하며, 매도 후 <strong>노후화 등으로 새로 현실화된 누수</strong>는 매도인의 책임이 아니라고 판시했습니다.</p>
-        <div class="apply">
-          <b>우리 사안 적용</b>
-          매도 시점에 누수가 없었고 인도 후 시간이 지나 나타났다면, 그 사이의 <b>노후화·계절적 요인·402호 사용</b>으로 현실화된 부분은 매도인 책임 밖입니다. 매도 시점 사진·점검 기록이 있다면 결정적입니다.
-        </div>
+        <div class="src"><b>근거</b> LBOX 판결문 전문, 엘파인드 사건요약, OHOOLAW 판례 해설.</div>
       </div>
     </article>
 
     <article class="case">
       <div class="case-head">
-        <span class="cite">서울중앙지법 2020가단5093655</span>
-        <span class="badge b-low">1심</span>
-        <span class="badge b-warn">선고일 미확인</span>
+        <span class="cite">대구지법 2020. 2. 20. 선고 2019가단119036 / 2020. 11. 4. 선고 2020나304763</span>
+        <span class="badge b-low">1심 · 항소기각</span>
+        <span class="badge b-full">해설 확인</span>
       </div>
       <div class="case-body">
-        <p>계약 성립 시 존재하지 않았던 하자, 즉 <strong>매도 후에 발생·현실화된 하자</strong>에 대해서는 매도인의 담보책임을 부정했습니다.</p>
+        <p>중개대상물 확인·설명서에 <strong>“벽면에 노후로 인한 균열과 누수 조금씩 있다”</strong>고 적혀 있었고, 매수인이 현장을 둘러본 뒤 ‘현 시설 상태’로 매수했습니다. 매수인은 잔금일 무렵부터 누수를 문제 삼았지만 <strong>그로부터 6개월이 지나</strong> 소를 제기했습니다.</p>
+        <p>법원은 <strong>고지받은 누수를 감수하고 산 이상 매수인이 그 위험을 인수</strong>했고, 6개월 기간도 지났다며 청구를 배척했습니다. 1심은 소를 각하했고, 항소심은 “출소기간이 아니므로 각하보다 기각이 맞지만 원고만 항소해 바꿀 수 없다”며 항소를 기각했습니다.</p>
         <div class="apply">
           <b>우리 사안 적용</b>
-          위 98다18506 법리를 하급심에서 그대로 적용한 사례로, “계약 당시 하자 없음”을 입증하는 자료(인도 전 촬영 사진, 관리 기록)의 중요성을 뒷받침합니다.
+          <b>① 고지</b>: 확인·설명서와 현장 설명에 누수 이력을 남기면 그 범위는 위험 인수로 처리됩니다. <b>② 6개월</b>: 누수를 안 날부터 6개월이 지났다면 청구 자체가 막힙니다. 누수 발견일과 매수인의 첫 통지일을 먼저 특정하십시오.
         </div>
-        <div class="caveat">선고일이 확인되지 않았습니다. 인용 시 사건번호와 함께 확인 후 사용하십시오.</div>
+        <div class="caveat">6개월은 소송 제기만으로 지키는 기간이 아닙니다. 문자·내용증명 같은 <b>재판 외 통지</b>로도 충족되므로(대법원 <code>2003다20190</code>), 매수인이 언제 어떤 방식으로 알렸는지를 확인해야 합니다.</div>
+        <div class="src"><b>근거</b> 법무법인 도모·로톡 판결 해설(사건번호·선고일·확인설명서 기재·항소심 결론 일치).</div>
       </div>
     </article>
 
@@ -671,116 +503,479 @@
       <div class="case-head">
         <span class="cite">부산지법 동부지원 2023. 5. 11. 선고 2020가단226553</span>
         <span class="badge b-low">1심</span>
+        <span class="badge b-full">해설 확인</span>
       </div>
       <div class="case-body">
-        <p>누수 원인이 <strong>윗집·외부 빗물 유입</strong>에 있는 경우, 매수인의 <strong>계약 해제·취소 청구는 인정될 수 없다</strong>고 판단했습니다.</p>
+        <p>미용실로 쓰려던 <strong>1층 상가</strong>의 누수 문제로 매수인이 계약 해제·취소를 구했습니다. 법원은 누수가 <strong>감정 기간 중 태풍이 온 이틀에만</strong>, 그것도 <strong>위층의 빗물 유입</strong> 때문에 생겼다는 이유로 <strong>해제와 취소를 모두 부정</strong>했습니다.</p>
         <div class="apply">
           <b>우리 사안 적용</b>
-          매수인이 “하자 있는 물건을 매수했으니 계약을 해제하고 대금을 돌려달라”고 할 때, 원인이 402호·외부라면 해제 요건(목적 달성 불가)이 충족되지 않습니다. <b>매매대금 반환 리스크를 차단</b>하는 근거입니다.
+          매수인이 “하자 있는 물건을 샀으니 계약을 해제하고 대금을 돌려달라”고 할 때, 원인이 402호·외부라면 <strong>계약 목적 달성 불가</strong> 요건이 충족되지 않습니다. <b>매매대금 반환 리스크를 차단</b>하는 근거입니다.
         </div>
+        <div class="caveat">이 사건에서 확인되는 것은 <b>해제·취소 판단</b>입니다. 손해배상 부분까지 어떻게 판단됐는지는 확인되지 않았으므로, “보수비도 기각됐다”는 식으로 인용하면 안 됩니다.</div>
+        <div class="src"><b>근거</b> 법무법인 도모·로톡 판결 해설(사건번호·선고일·용도·태풍 이틀·위층 빗물 유입). 확정 여부 미확인.</div>
       </div>
     </article>
 
     <article class="case">
       <div class="case-head">
-        <span class="cite">대법원 2003. 6. 27. 선고 2003다20190</span>
-        <span class="badge b-sup">대법원</span>
-      </div>
-      <div class="case-body">
-        <p>매수인이 누수를 <strong>고지받고 매수</strong>했거나, 하자를 안 날부터 <strong>6개월(민법 제582조)</strong>이 지나 청구한 경우에는 하자담보책임을 물을 수 없다고 판시했습니다.</p>
-        <div class="apply">
-          <b>우리 사안 적용</b>
-          <b>① 고지·인지</b>: 매매 전 402호 내용증명 사실, 누수 흔적, 현장 설명이 있었다면 매수인은 알고 샀습니다. <b>② 6개월</b>: 누수를 안 날부터 6개월이 지났다면 청구 자체가 막힙니다. 누수 발견일과 청구 접수일을 먼저 특정하십시오.
-        </div>
-      </div>
-    </article>
-
-    <article class="case">
-      <div class="case-head">
-        <span class="cite">대구지법 2020. 2. 20. 선고 2019가단119036 (항소기각 확정)</span>
+        <span class="cite">부산지법 동부지원 2022. 2. 17. 선고 2021가합100655</span>
+        <span class="badge b-full">전문 확인</span>
         <span class="badge b-low">1심 · 확정</span>
       </div>
       <div class="case-body">
-        <p><strong>2020. 11. 4. 선고 2020나304763</strong>로 항소가 기각되어 확정된 사안으로, 매수인이 하자를 알고도 매수했거나 <strong>6개월의 제척기간</strong>을 넘긴 경우 청구를 <strong>기각(0원)</strong>했습니다.</p>
+        <p>1977년 신축 건물에서 <strong>1층 점포 전체에 누수</strong>가 발생하자 점포 소유자가 바로 위층 주택 소유자를 상대로 4,646만 원을 청구했습니다. 감정인은 위층 주택의 배관에서는 누수가 없고, <strong>옥상 바닥 방수층이 벗겨져 기능을 상실</strong>해 위층 주택까지 우천 시 누수가 발생한다고 판단했습니다.</p>
+        <p>법원은 45년 경과한 건물의 노후화, 1층 점포 전체에 걸친 피해 등을 들어 <strong>누수 원인이 공용부분 하자</strong>이고 위층 주택의 귀책이나 전유부분 하자로 볼 수 없다며 <strong>청구를 기각</strong>했습니다.</p>
         <div class="apply">
           <b>우리 사안 적용</b>
-          “지급액을 깎는” 단계가 아니라 <b>“0원”</b>으로 끝나는 방어선입니다. 확정된 사례이므로 협상에서도 가장 강한 카드로 쓸 수 있습니다.
+          <b>“물이 떨어지는 자리 ≠ 원인”</b>을 그대로 보여줍니다. 302호 천장에서 물이 떨어졌다는 사실은 302호의 하자를 뜻하지 않습니다. 다만 같은 논리로 <b>402호에 원인을 몰아붙이기도 어렵다</b>는 점을 함께 기억해야 합니다(아래 08 주의사항).
         </div>
+        <div class="src"><b>근거</b> LBOX 판결문 전문(감정 내용·청구액·기각 결론 확인).</div>
+      </div>
+    </article>
+
+    <article class="case">
+      <div class="case-head">
+        <span class="cite">서울지법 동부지원 2000. 2. 17. 선고 99가단22374 (확정)</span>
+        <span class="badge b-sup">판결문 전문</span>
+        <span class="badge b-low">1심 · 확정</span>
+      </div>
+      <div class="case-body">
+        <p>아파트 1405호의 천장·벽체에 누수가 발생하자 아래층 주인이 바로 위 1505호 소유자를 상대로 <strong>2,834만 원</strong>을 청구했습니다. 1505호는 발코니 확장공사를 한 집이었고, 감정인은 확장공사가 거실·침실 누수에 <strong>75%</strong> 영향을 줬다고 했습니다.</p>
+        <p>법원은 감정과 달리 판단했습니다. <strong>“빗물은 외벽에서 새어 들어오는 것이고, 새어 들어온 물이 슬래브를 타고 흐른 것을 들어 누수의 원인이라고 할 수는 없다. 이동경로가 되었다고 하여 이를 그 구조물의 하자라고 단정할 수 없다”</strong>며 청구를 기각했습니다. 외벽은 구조상 공용부분이므로 그 하자로 인한 손해는 <strong>구분소유자 전원(입주자대표회의·관리단)</strong>의 책임이라는 법리도 함께 설시했습니다.</p>
+        <div class="apply">
+          <b>우리 사안 적용</b>
+          유입 지점이 기준이고, 경로는 기준이 아니라는 점을 가장 명확히 보여줍니다. 아울러 원인이 불분명하면 하자는 <strong>공용부분에 있는 것으로 추정</strong>된다는 집합건물법 제6조의 적용 구조를 확인할 수 있습니다.
+        </div>
+        <div class="caveat"><b>매매 사건이 아닙니다.</b> 아래층이 위층을 상대로 한 사건이라, 402호 탓으로 돌리는 데는 오히려 불리하게 작용할 수 있습니다. 우리 방어의 중심은 “302호 목적물의 하자가 아니다”이어야 합니다.</div>
+        <div class="src"><b>근거</b> 국가법령정보센터 판례 전문(판시사항·청구액·감정 내용·이유 전부 확인).</div>
+      </div>
+    </article>
+
+    <article class="case">
+      <div class="case-head">
+        <span class="cite">대구지법 2020. 2. 12. 선고 2018나11327</span>
+        <span class="badge b-high">항소심</span>
+        <span class="badge b-key">빌라 3분 구조</span>
+        <span class="badge b-full">전문 확인</span>
+      </div>
+      <div class="case-body">
+        <p>다세대주택(빌라) H호 소유자가 <strong>옥상·외벽 누수와 K호(윗집) 누수</strong>가 섞인 피해를 이유로 다른 구분소유자들을 상대로 청구한 사건입니다. 관리단은 조직되어 있지 않았습니다.</p>
+        <p>법원은 <strong>외벽과 옥상은 건물 안전·외관 유지를 위해 필요한 공용부분</strong>이며, 관리단이 없고 재산이 부족하므로 <strong>구분소유자들이 전유면적 비율에 따라 공용부분 수리비를 부담</strong>한다고 판단했습니다(외벽공사비 452,880원, 옥상방수공사비 428,400원). 반면 <strong>K호에서 발생한 2차 누수로 인한 도배비 42만 원</strong>만 K호 소유자 책임으로 인정하고, 1차 누수로 인한 H호 천장 수리비·숙박비·<strong>위자료는 인과관계가 부족</strong>하다며 기각했습니다.</p>
+        <div class="apply">
+          <b>우리 사안 적용</b>
+          우리 사안과 사실관계가 가장 가까운 빌라 판례입니다. <b>“옥상·외벽분 = 전 세대 면적 지분 / 402호분 = 402호 / 매도인 = 302호 전유부분 원인 부분만”</b>이라는 3분 구조를 그대로 가져올 수 있습니다. 위자료가 기각된 점도 중요합니다.
+        </div>
+        <div class="src"><b>근거</b> 엘파인드 사건요약(선고일·인정 금액·기각 항목 일치).</div>
+      </div>
+    </article>
+
+    <article class="case is-key">
+      <div class="case-head">
+        <span class="cite">인천지법 2024. 12. 5. 선고 2022가단200170 (확정)</span>
+        <span class="badge b-key">옥상 방수비 기각</span>
+        <span class="badge b-low">1심 · 확정</span>
+        <span class="badge b-full">전문 확인</span>
+      </div>
+      <div class="case-body">
+        <p>인천 서구 집합건물(전유부분 32개)에서 2019년 9월경부터 비가 올 때마다 한 세대(AR호)에 누수가 발생했습니다. 원인은 <strong>옥상 지붕 방수층 파손</strong>이었습니다. 관리단이 조직되지 않은 상태여서, 피해 세대가 <strong>나머지 호실 구분소유자 34명</strong>을 상대로 소송을 냈습니다.</p>
+        <p>법원은 옥상이 공용부분이고 설치·보존상 하자가 인정된다며 구분소유자들의 배상책임을 인정했습니다. 다만 <strong>옥상 방수공사비 1,245만 원은 “공용부분의 보수 비용이므로 피해 세대의 직접적인 재산상 손해로 볼 수 없다”며 불인정</strong>했고, <strong>위자료도 기각</strong>했습니다. 실제로 인정된 것은 <strong>세대 내부 보수비 1,444,784원</strong>뿐이었습니다. 부담 비율은 관리단 미조직 상태이므로 <strong>각 구분소유자의 전유면적 비율</strong>로 정했습니다.</p>
+        <div class="apply">
+          <b>우리 사안 적용</b>
+          두 가지가 바로 쓰입니다. <b>① 옥상 원인이라면 매수인이 매도인에게 옥상 방수비를 청구할 근거가 없다</b>(공용부분 보수비는 매수인 자신의 손해로 인정되지 않음). <b>② 같은 원인의 손해는 구분소유자 전원이 전유면적 비율로 나눠 부담</b>하므로, 매수인도 자기 지분만큼은 부담합니다.
+        </div>
+        <div class="caveat">브리프에는 “소규모 집합건물”로 적혀 있으나 실제로는 <b>32개 전유부분</b> 건물입니다. 또 매매 사건이 아니라 구분소유자 간 사건이므로, 매도인 책임을 직접 부정한 판결로 인용하면 과장이 됩니다.</div>
+        <div class="src"><b>근거</b> 엘파인드 사건요약(사건번호·선고일·인정 금액·지연손해금 기산일까지 일치).</div>
+      </div>
+    </article>
+
+    <article class="case is-key">
+      <div class="case-head">
+        <span class="cite">수원고법 2024. 6. 27. 선고 2022나27891</span>
+        <span class="badge b-key">테라스 = 공용부분</span>
+        <span class="badge b-high">항소심</span>
+        <span class="badge b-full">전문 확인</span>
+      </div>
+      <div class="case-body">
+        <p>아파트 36층 최상층 세대 앞 테라스의 벽체·바닥 사이 균열로 빗물이 스며들어 거실 마루가 들뜨고 변색됐습니다. 1심은 “테라스에 출입하려면 그 세대의 동의가 필요하므로 공용부가 아니다”라며 <strong>입주자대표회의 손을 들어줬습니다</strong>.</p>
+        <p>항소심은 결론을 뒤집었습니다. 테라스는 <strong>아파트 외벽 공사 등에 이용될 수 있어 특정 세대의 독점적 이용에만 제공된다고 볼 수 없고</strong>, 테라스 슬래브는 <strong>옥상(지붕)의 일부이자 건물 골격을 이루는 구조부</strong>라서 <strong>전체공용부분</strong>이라고 판단했습니다. 입주자대표회의가 거실 복구비 <strong>4,578,918원</strong>을 배상하라고 했고, <strong>위자료는 기각</strong>했습니다.</p>
+        <div class="apply">
+          <b>우리 사안 적용</b>
+          <b>“사실상 한 세대만 쓴다”는 이유로 공용부분이 아니라고 다툴 수 없다</b>는 점이 핵심입니다. 402호나 최상층이 옥상·테라스를 단독 사용해 왔다는 항변은 통하지 않습니다. 원인이 옥상이면 <strong>관리 주체(관리단·구분소유자 전원)</strong>가 책임집니다.
+        </div>
+        <div class="src"><b>근거</b> 엘파인드 사건요약, 한국아파트신문 2024. 8. 7. 판결 기사(재판장·1심 파기 이유·배상액 일치), 한국아파트신문 2024. 10. 13. 전문가 기고(같은 사건 인용).</div>
+      </div>
+    </article>
+
+    <article class="case">
+      <div class="case-head">
+        <span class="cite">대법원 2025. 1. 9. 선고 2024다291522</span>
+        <span class="badge b-sup">대법원</span>
+        <span class="badge b-key">관리단 당연 성립</span>
+      </div>
+      <div class="case-body">
+        <p>근린생활시설 집합건물(전유부분 23개)에서 <strong>지하 1층 천장 공용배관이 파열</strong>되어 점포가 침수됐습니다. 피해자는 관리단과 관리소장을 상대로 손해배상을 청구했으나, 원심은 “구분소유자 전원으로 구성됐다는 자료가 없다”며 관리단이 아니라고 보아 청구를 배척했습니다.</p>
+        <p>대법원은 이를 파기했습니다. 관리단은 <strong>어떤 조직행위를 거쳐야 성립하는 단체가 아니라 구분소유관계가 성립하면 당연히 설립</strong>되고, <strong>규약이 없어도, 존립 형식이나 명칭과 무관하게</strong> 구분소유자로 구성된 단체라면 관리단의 성격을 겸유할 수 있다고 판시했습니다(파기환송).</p>
+        <div class="apply">
+          <b>우리 사안 적용</b>
+          약 10세대 빌라도 구분소유관계가 성립하면 관리단이 존재합니다. <b>“관리단이 없으니 매도인이 책임진다”</b>는 매수인 주장을 차단하고, 공용배관·공용부분 원인 손해의 귀속처를 관리단으로 특정하는 근거가 됩니다.
+        </div>
+        <div class="src"><b>근거</b> 국가법령정보센터 판례 전문(사안 개요·법리·파기환송 이유 확인).</div>
       </div>
     </article>
   </section>
 
-  <!-- 7 -->
-  <section id="s7">
-    <h2 class="sec"><span class="num">07</span>책임 구조 종합</h2>
-    <p class="lede">위 판례들을 우리 사안의 3군데 복합 원인에 그대로 배열하면 다음과 같은 분담 구조가 됩니다.</p>
+  <!-- 3 -->
+  <section id="s3">
+    <h2 class="sec"><span class="num">03</span>B. 책임이 인정되더라도 — 감액과 범위 축소</h2>
+    <p class="lede">302호 전유부분 원인이 일부 인정되는 경우에도 총액을 깎고 청구 항목을 걸러내는 근거들입니다. 특히 옥상 보수비를 매도인 몫에서 빼는 판결과, 확대손해를 끊는 판결이 실익이 큽니다.</p>
+
+    <article class="case is-key">
+      <div class="case-head">
+        <span class="cite">춘천지법 원주지원 2022. 9. 21. 선고 2021가단61460 (확정)</span>
+        <span class="badge b-key">최우선 근거</span>
+        <span class="badge b-low">1심 · 확정</span>
+        <span class="badge b-full">판결문 전문</span>
+      </div>
+      <div class="case-body">
+        <div class="facts">
+          <b>사건 구조</b>
+          1980년 사용승인 아파트 5층 중 5층, 2021년 6월 6,600만 원에 매수. 잔금 후 가구가 빠진 자리에서 심한 누수 흔적 발견. 감정 결과 천장 슬라브 <strong>단열재 부실시공으로 결로수</strong>가 발생했고, <strong>옥상 방수공사는 일부 구간만 시공되고 바탕처리 불량·두께 부족</strong>이었다. 전유부분 보수 10,618,711원, <strong>옥상 전체 방수 34,324,678원</strong>으로 감정.
+        </div>
+        <p>매매계약 특약에는 <strong>“매도인이 고지하지 않은 중대한 하자가 있을 경우 매도인이 수리해 주기로 한다”</strong>고 적혀 있었습니다. 법원은 이 특약을 근거로 매도인의 하자담보책임을 인정했습니다.</p>
+        <p>그러나 <strong>옥상 보수비 청구는 전부 기각</strong>했습니다. <strong>“옥상은 전유부분이 아닌 공용부분으로서 구분소유자였던 피고에게 옥상 전체에 대한 바탕처리, 방수공사 등 보수의 권한이나 의무가 있다고 할 수 없다”</strong>는 것이 이유였습니다. 기망·중개사 책임·위자료 청구도 모두 기각했고, <strong>전유부분 보수비에 대해서만 50%를 제한</strong>해 <strong>5,309,355원</strong>만 인정했습니다.</p>
+        <div class="apply">
+          <b>우리 사안 적용</b>
+          특약이 있는 사안에서 <b>옥상(공용부분) 보수비를 매도인 몫에서 떼어낸 가장 직접적인 선례</b>입니다. 우리 사안의 청구액에서 옥상 방수·보수 항목을 분리해 “매도인은 그 지급 의무가 없다”고 주장하는 근거로 쓰고, 나머지 전유부분 항목도 <b>50% 감액</b>을 함께 주장하십시오.
+        </div>
+        <div class="caveat">이 사건은 <b>전유부분에도 원인(단열재 미시공)이 있었던</b> 사안입니다. 우리 사안에서 302호 자체 원인이 검출되지 않는다면 이보다 유리한 지위입니다.</div>
+        <div class="src"><b>근거</b> LBOX 판결문 전문(주문 금액·감정 내역·옥상 기각 이유·50% 제한 이유 전부 확인). 1심 확정.</div>
+      </div>
+    </article>
+
+    <article class="case">
+      <div class="case-head">
+        <span class="cite">서울중앙지법 2024. 11. 22. 선고 2023나60102</span>
+        <span class="badge b-high">항소심</span>
+        <span class="badge b-key">확대손해 기각</span>
+        <span class="badge b-full">해설 확인</span>
+      </div>
+      <div class="case-body">
+        <p>한 집에서 두 번의 누수가 발생한 사건입니다. 법원은 두 누수를 갈라 보았습니다.</p>
+        <p><strong>1차 누수</strong>는 준공 18년이 지난 우수관 주변 <strong>방수층과 창호 실리콘의 노후</strong>로 생긴 것으로, 정기적으로 보수해야 하는 부분이고 매수인이 대금 협의 때 살폈어야 한다며 <strong>하자로 보지 않았습니다</strong>. <strong>2차 누수</strong>는 거실 바닥 배관 부속이 <strong>시공 당시부터 제대로 접합되지 않아</strong> 빠진 것으로 하자로 인정했습니다.</p>
+        <p>그 결과 <strong>아래층 보수비 1,058만 원과 위자료는 기각</strong>되고 <strong>115만 원</strong>만 인정됐습니다. 하자담보책임은 무과실책임이라 목적물 자체 보수비까지만 미치고, 아래층 천장 복구비 같은 확대손해는 매도인에게 귀책사유가 있어야 한다는 법리(대법원 <code>2002다35676</code>)를 적용한 것입니다.</p>
+        <div class="apply">
+          <b>우리 사안 적용</b>
+          청구 항목을 셋으로 나눠 방어하십시오. <b>① 방수층·실리콘 등 정기 보수 항목은 애초에 하자 아님</b> <b>② 아래층(202호) 피해·이사비·위자료는 매도인 귀책 없으면 기각</b> <b>③ 302호 내부 보수비만 남겨 감액 협의</b>. 견적서를 이 셋으로 분리해 표시하게 하는 것이 유리합니다.
+        </div>
+        <div class="src"><b>근거</b> 법무법인 도모·로톡 판결 해설(선고일·1심 사건번호·인정 금액·기각 항목 일치). 확정 여부 미확인.</div>
+      </div>
+    </article>
+
+    <article class="case">
+      <div class="case-head">
+        <span class="cite">서울중앙지법 2019. 11. 14. 선고 2018가단5101294</span>
+        <span class="badge b-low">1심</span>
+        <span class="badge b-key">70% 감액</span>
+        <span class="badge b-full">해설 확인</span>
+      </div>
+      <div class="case-body">
+        <p>1977년에 지은 아파트에서 누수가 발생한 사건입니다. 법원은 <strong>“현장 답사 후 현재 아파트 기존 시설상태의 계약임”</strong>이라는 기재를 <strong>장기간 사용에 따른 통상적인 마모를 염두에 둔 것일 뿐, 누수에서 매도인을 면책하려는 취지가 아니라고</strong> 해석했습니다. 즉 ‘현 상태 매매’ 문구만으로는 막지 못합니다.</p>
+        <p>대신 <strong>1977년 준공이라는 노후를 감안해 책임을 70%로 제한</strong>했고, <strong>공사 지연에 따른 차임 손해 600만 원은 기각</strong>했습니다(대법원 <code>96다39455</code> 법리).</p>
+        <div class="apply">
+          <b>우리 사안 적용</b>
+          ‘현 상태 매매’ 문구에 기대는 대신 <b>특약의 “고지하지 않은 부분”이 302호 전유부분으로 한정된다</b>는 해석을 세워야 합니다. 금액 면에서는 <b>노후도(준공연도·방수층 경과연수)</b>를 정리해 감액을 주장하고, 임대·차임·영업 손실은 별도로 기각을 주장하십시오.
+        </div>
+        <div class="src"><b>근거</b> 법무법인 도모·로톡 판결 해설(선고일·70%·차임 600만 원 기각 일치), 엘파인드·LBOX 색인.</div>
+      </div>
+    </article>
+
+    <article class="case">
+      <div class="case-head">
+        <span class="cite">의정부지법 2024. 7. 25. 선고 2023나208715</span>
+        <span class="badge b-high">항소심</span>
+        <span class="badge b-full">전문 확인</span>
+      </div>
+      <div class="case-body">
+        <p>1990년 준공된 근린생활시설 겸 주택(지상 5층)을 14억 5,000만 원에 매수한 뒤 건물 <strong>전층에 걸친 누수</strong>와 곰팡이·악취가 확인된 사건입니다. 하자보수비 감정액은 <strong>21,076,000원</strong>이었습니다.</p>
+        <p>매도인은 ① 매수인이 누수를 알고 샀고 ② ‘시설은 계약 시 현재 상태로 인수한다’는 특약으로 면책되며 ③ 누수를 감안해 5,000만 원을 할인했다고 항변했지만 모두 배척됐습니다. 법원은 <strong>“현 시설물 상태의 매매”는 일반적 사항을 정한 것일 뿐 하자담보책임을 모두 면제하는 내용이 아니다</strong>라고 했습니다. 다만 30년 이상 경과한 노후와 대금 협의 과정을 반영해 <strong>책임을 50%로 제한</strong>해 <strong>10,538,000원</strong>만 인정했습니다.</p>
+        <div class="apply">
+          <b>우리 사안 적용</b>
+          <b>대금 할인·현 상태 특약만으로는 면책이 안 된다</b>는 점을 전제로 삼아야 합니다. 대신 <b>노후는 감액 사유</b>로 확실히 작동합니다. 주의할 점은, 이 사건에서 감정인이 “누수는 계약 체결 전에 이미 발생해 있었다”고 추정해 불리하게 작용했다는 것입니다. 우리 사안에서는 <b>매도 시점 무누수 자료</b>로 그 추정을 깨야 합니다.
+        </div>
+        <div class="src"><b>근거</b> LBOX 판결문 전문(주문·감정액·50% 제한 이유 확인), 엘파인드 사건요약.</div>
+      </div>
+    </article>
+
+    <article class="case">
+      <div class="case-head">
+        <span class="cite">서울동부지법 2026. 2. 3. 선고 2024가단106878</span>
+        <span class="badge b-low">1심</span>
+        <span class="badge b-key">60% 감액</span>
+        <span class="badge b-full">해설 확인</span>
+      </div>
+      <div class="case-body">
+        <p>같은 취지의 <strong>“고지하지 않은 하자는 매도인이 수리” 특약</strong>이 있는 아파트에서, <strong>바닥에 매립된 난방배관의 노후 천공</strong>과 작동하지 않는 화장실 난방기를 하자로 인정했습니다. 다만 <strong>34년 된 아파트를 시세보다 싸게 산 점을 감안해 책임을 60%로 제한</strong>했습니다.</p>
+        <div class="apply">
+          <b>우리 사안 적용</b>
+          같은 특약 유형에서도 <b>60%까지만 인정된 사례</b>입니다. 다만 이 판결은 <b>아래층 천장 복구비도 함께 인정</b>했으므로, 확대손해 부분에서는 우리에게 불리한 쪽에 속합니다(위 <code>2023나60102</code>와 결론이 갈림).
+        </div>
+        <div class="caveat">누수 외에 <b>화장실 난방기 고장</b>이 함께 다뤄진 사건이라, 금액 중 누수 비중은 낮을 수 있습니다. 비율만 그대로 인용하지 마십시오.</div>
+        <div class="src"><b>근거</b> 법무법인 도모·로톡 판결 해설(선고일·특약 문구·60%·감액 사유 일치).</div>
+      </div>
+    </article>
+
+    <article class="case">
+      <div class="case-head">
+        <span class="cite">서울서부지법 2015. 8. 12. 선고 2014가합32878</span>
+        <span class="badge b-low">1심</span>
+        <span class="badge b-warn">양날</span>
+        <span class="badge b-full">해설 확인</span>
+      </div>
+      <div class="case-body">
+        <p>빌라의 <strong>옥상 방수·단열</strong> 하자로 누수가 발생한 사건입니다. 법원은 시공 잘못과 자연 노후가 섞였다며 <strong>책임을 70%로 제한</strong>하고 <strong>계약 해제는 부정</strong>했습니다.</p>
+        <p>매수인이 계약 때 벽지의 결로를 보고 ‘입주 전 결로벽지 수리’ 특약까지 넣었는데도, 매도인이 빈집을 도배한 상태여서 <strong>옥상 방수 하자와 단열재 부실을 알 수 있었다고 보지 않았습니다</strong>. 임의로 쓴 하자검사비도 배제됐습니다.</p>
+        <div class="apply">
+          <b>우리 사안 적용</b>
+          <b>70% 감액과 해제 부정</b>은 유리하게 쓸 수 있습니다. 그러나 이 판결은 <b>“내 집 천장 누수를 고치는 데 옥상 방수가 필요하면 그 비용 전부를 보수비로 인정”</b>했습니다. <b>옥상 방수비를 매도인 몫에서 떼어낸 원주지원 판결(<code>2021가단61460</code>)과 정면으로 갈리는 지점</b>이므로, 상대방이 이 판결을 들고 나올 수 있음을 전제로 대비해야 합니다.
+        </div>
+        <div class="src"><b>근거</b> 법무법인 도모·로톡 판결 해설(선고일·70%·옥상 방수비 전액 인정·해제 부정 일치). 확정 여부 미확인.</div>
+      </div>
+    </article>
+
+    <article class="case">
+      <div class="case-head">
+        <span class="cite">인천지법 2024. 12. 12. 선고 2023나72687</span>
+        <span class="badge b-high">항소심</span>
+        <span class="badge b-key">80% 감액</span>
+      </div>
+      <div class="case-body">
+        <p>2003년 준공된 건물에서 누수가 발생한 사건으로, 항소심은 누수 발생 시점에 건물이 <strong>준공 후 19년가량 경과</strong>한 점을 들어 책임을 <strong>80%로 제한</strong>했습니다.</p>
+        <div class="apply">
+          <b>우리 사안 적용</b>
+          경과연수를 근거로 한 감액 폭의 상한 기준점(80%)으로 쓸 수 있습니다. 10~20%는 매도인 몫에서 벗어난다는 뜻이므로, 협상에서 “먼저 감액률을 정하자”는 순서로 들어가는 것이 유리합니다.
+        </div>
+        <div class="src"><b>근거</b> 엘파인드 사건요약(선고일·경과연수·80% 제한 사유).</div>
+      </div>
+    </article>
+
+    <article class="case">
+      <div class="case-head">
+        <span class="cite">창원지법 2026. 4. 30. 선고 2024나117468</span>
+        <span class="badge b-high">항소심</span>
+        <span class="badge b-key">수리 이력 방어</span>
+        <span class="badge b-full">해설 확인</span>
+      </div>
+      <div class="case-body">
+        <p>30년 된 아파트에서, 매도인이 <strong>계약 몇 달 전 누수를 수리한 뒤 6개월가량 문제없이 살았고</strong>, 매수인이 누수를 알린 <strong>다음 날 바로 복구</strong>하고 <strong>탐지를 두 차례</strong> 맡겼습니다. 법원은 그 정도 수리는 30년 된 아파트에서 이례적이지 않다며 <strong>고지할 중요 사항이 아니라고</strong> 보아 기망과 해제를 부정하고, 보수비 <strong>673만여 원</strong>만 인정했습니다.</p>
+        <div class="apply">
+          <b>우리 사안 적용</b>
+          우리 쪽 <b>402호 내용증명 이력</b>이 “알고도 숨긴 하자”로 몰릴 리스크를 줄이는 근거입니다. 매도 직전 누수 이력이 있더라도 <b>수리 후 잔금일까지 무탈</b>했다는 점을 입증하면 고지 대상이 아니게 됩니다.
+        </div>
+        <div class="caveat">이 판결에서도 <b>무과실책임인 하자담보책임은 남았고, 아래층 천장 복구비는 인정됐습니다</b>. 기망·해제를 막는 카드로만 쓰고, 금액까지 0이 되는 근거로 쓰면 안 됩니다.</div>
+        <div class="src"><b>근거</b> 법무법인 도모·로톡 판결 해설(선고일·1심 사건번호·673만 원·다음 날 복구 사실 일치). 상고 여부 미확인.</div>
+      </div>
+    </article>
+  </section>
+
+  <!-- 4 -->
+  <section id="s4">
+    <h2 class="sec"><span class="num">04</span>C. 불리한 판례 — 리스크 관리</h2>
+    <p class="lede">상대방이 들고 나올 가능성이 높은 판결입니다. 미리 알고 대비해야 합니다.</p>
+
+    <article class="case is-risk">
+      <div class="case-head">
+        <span class="cite">인천지법 2024. 1. 10. 선고 2021가단248649</span>
+        <span class="badge b-risk">특약 그대로 인정</span>
+        <span class="badge b-low">1심</span>
+        <span class="badge b-full">해설 확인</span>
+      </div>
+      <div class="case-body">
+        <p><strong>빌라</strong>에서 <strong>같은 유형의 ‘미고지 하자 수리’ 특약</strong>을 근거로, 지하층의 <strong>바닥·벽 방수와 난방배관 재설치 비용 1,056만 원</strong>이 인정됐습니다. 임차인이 살고 있어 내부를 자세히 볼 수 없었던 사정이 참작됐습니다. 계약 해제·취소는 부정됐고, <strong>공사 내역이 특정되지 않은 기지출 비용과 위자료는 배제</strong>됐습니다.</p>
+        <div class="apply">
+          <b>우리 사안 적용</b>
+          우리 특약이 “302호 전유부분 한정”이라는 해석이 무너지면, 이 판결 경로로 실제 금액이 지급될 수 있습니다. 방어선은 <b>누수 원인이 302호 전유부분이 아니다</b>라는 사실관계이고, 특약 문구 해석은 보조 논리로 두는 것이 안전합니다.
+        </div>
+        <div class="src"><b>근거</b> 법무법인 도모·로톡 판결 해설(선고일·인정 금액·배제 항목 일치).</div>
+      </div>
+    </article>
+
+    <article class="case is-risk">
+      <div class="case-head">
+        <span class="cite">서울남부지법 2022. 9. 30. 선고 2021나71906</span>
+        <span class="badge b-risk">감액 없는 전액 인정</span>
+        <span class="badge b-high">항소심</span>
+        <span class="badge b-full">해설 확인</span>
+      </div>
+      <div class="case-body">
+        <p>3억 9,900만 원에 산 아파트에 입주한 직후 화장실·베란다·아래층까지 번진 누수가 발견됐습니다. 매도인은 준공 후 25년이 지난 아파트라 자연 노후라고 다퉜지만, 법원은 <strong>“오래되었다는 사정만으로 성능 결여가 아니라고 볼 수 없다”</strong>며 <strong>보수비 1,705만 원 전액</strong>을 인정했습니다.</p>
+        <div class="apply">
+          <b>우리 사안 적용</b>
+          <b>노후 감액이 통하지 않는 사례</b>입니다. 감정이 “계약 당시부터 하자가 있었다”고 판단하면 감액 없이 전액이 나옵니다. 우리 사안에서 매도 시점 무누수 자료(사진·점검·수리 기록)가 없는 것이 최대 약점이므로, 그 자료를 먼저 확보해야 합니다.
+        </div>
+        <div class="src"><b>근거</b> 법무법인 도모·로톡 판결 해설(선고일·매매가·인정액 일치).</div>
+      </div>
+    </article>
+
+    <article class="case is-risk">
+      <div class="case-head">
+        <span class="cite">부산고법(창원) 2018. 10. 11. 선고 2017나23663</span>
+        <span class="badge b-risk">대금 전액 반환</span>
+        <span class="badge b-high">항소심</span>
+        <span class="badge b-full">해설 확인</span>
+      </div>
+      <div class="case-body">
+        <p>최상층 아파트를 2억 7,500만 원에 판 매도인은 두 차례 방수공사를 한 뒤 <strong>거실 천장 안쪽에 물받이 통을 설치하고 합판으로 감춰 두었습니다</strong>. 인도 두 달 만에 임차인이 이를 발견했고, 감정 결과 근본 원인 제거는 불가능했습니다.</p>
+        <p>법원은 “누수가 없다”고 한 것은 <strong>작위에 의한 기망</strong>, 과거 누수를 알리지 않은 것은 <strong>부작위에 의한 기망</strong>이라며 1심을 뒤집고 <strong>매매대금 전액 반환</strong>을 명했습니다.</p>
+        <div class="apply">
+          <b>우리 사안 적용</b>
+          가장 나쁜 시나리오입니다. 302호 누수 흔적을 <b>도배·장판·가구로 가린 정황</b>이 있으면 특약도 무력해집니다(민법 제584조 — 알고 고지하지 않은 사실은 면책 특약으로도 면할 수 없음). 계약 전 수리·도배 이력이 있다면 <b>위치와 시기를 계약서·확인설명서에 그대로 남기는</b> 것이 유일한 방어입니다.
+        </div>
+        <div class="src"><b>근거</b> 법무법인 도모·로톡 판결 해설(사건번호·매매가·물받이 통 사실·전액 반환 결론).</div>
+      </div>
+    </article>
+  </section>
+
+  <!-- 5 -->
+  <section id="s5">
+    <h2 class="sec"><span class="num">05</span>책임 구조 종합</h2>
+    <p class="lede">위 판례들을 우리 사안의 세 갈래 원인에 그대로 배열하면 다음과 같은 분담 구조가 됩니다.</p>
 
     <div class="tblwrap">
       <table>
         <thead>
-          <tr><th>원인</th><th>책임 주체</th><th>부담 범위</th><th>근거 판례</th></tr>
+          <tr><th>원인</th><th>책임 주체</th><th>부담 범위</th><th>근거</th></tr>
         </thead>
         <tbody>
           <tr>
             <td class="k">옥상</td>
             <td>관리단<br>(구분소유자 전원)</td>
-            <td>전 세대 면적 지분 분담.<br>매도인은 소유권 이전 후 책임 주체 아님<br>특약(302호 전유부분) 적용 제외</td>
-            <td>92다32272 · 94다50380 · 2006다33340 · 2016다260882 · 2018나11327</td>
+            <td>전 세대 면적 지분 분담. 매도인은 소유권 이전 후 책임 주체 아님.<br><b>옥상 방수비는 매수인의 손해로도 인정되지 않음</b>. 특약(302호 전유부분) 적용 제외</td>
+            <td>2022가단200170 · 2021가단61460 · 2018나11327 · 2022나27891 · 2024다291522</td>
           </tr>
           <tr>
             <td class="k">외벽</td>
             <td>관리단<br>(구분소유자 전원)</td>
-            <td>전 세대 면적 지분 분담.<br>경로가 302호를 거쳐도 원인은 공용<br>특약(302호 전유부분) 적용 제외</td>
-            <td>92다32272 · 99가단22374 · 2018나11327</td>
+            <td>전 세대 면적 지분 분담. 경로가 302호를 거쳐도 원인은 공용. 특약 적용 제외</td>
+            <td>99가단22374 · 2018나11327 · 2022가단200170</td>
           </tr>
           <tr>
             <td class="k">402호</td>
             <td>402호 구분소유자</td>
-            <td>402호 원인 부분 전부.<br>매도 전 내용증명으로 책임 소재 사전 통지</td>
-            <td>2018나11327 · 2020가단226553</td>
+            <td>402호 전유부분 원인 부분.<br>다만 <b>원인이 옥상·외벽으로 특정되면 402호에도 책임 없음</b>(99가단22374 · 2021가합100655)</td>
+            <td>2018나11327 · 2021가합100655</td>
           </tr>
           <tr>
             <td class="k">302호 전유부분</td>
             <td>매도인(우리 측)<br>— 원인이 있을 경우에 한함</td>
-            <td>탐지 결과 302호 자체 하자가 확인되지 않으면 <b>0원</b>. 확인되더라도 총액 50~80% 감액, 확대손해·노후 항목 제외.<br>특약 수리 의무도 ‘고지하지 않은 302호 전유부분 하자’에 한정</td>
-            <td>2023가단333678 · 94다23920 · 2023나208715 · 2018가단5101294 · 2023나60102</td>
+            <td>탐지에서 302호 자체 하자가 없으면 <b>0원</b>. 확인되더라도 <b>50~80% 감액</b>, 확대손해·정기 보수 항목 제외. 특약 수리 의무도 ‘고지하지 않은 302호 전유부분 하자’에 한정</td>
+            <td>2023가단333678 · 2021가단61460 · 2023나60102 · 2018가단5101294 · 2023나208715 · 2023나72687</td>
           </tr>
         </tbody>
       </table>
     </div>
 
     <div class="ratio">
-      <h3>협상·소송에서 목표로 할 분담 구조(예시)</h3>
+      <h3>감액 폭 — 실제 인정 비율(누수 사건)</h3>
       <div class="bar">
-        <div class="g" style="width:40%">관리단(전 세대) 40%</div>
-        <div class="b" style="width:35%">402호 35%</div>
-        <div class="y" style="width:25%">매도인 25%</div>
+        <div class="g" style="width:50%">50% 인정<br>2021가단61460 · 2023나208715</div>
+        <div class="b" style="width:30%">60~70% 인정<br>2024가단106878 · 2018가단5101294 · 2014가합32878</div>
+        <div class="r" style="width:20%">80~100% 인정<br>2023나72687 · 2021나71906</div>
       </div>
       <div class="legend">
         <ul>
-          <li><b>매도인 부담을 0으로</b> 두는 것이 1차 목표(302호 전유부분 원인 불검출).</li>
-          <li>불가피하게 인정되더라도 <b>총액 감액(50~80%) 후 잔액</b>에 대해서만, 그리고 <b>302호 내부 보수 항목에 한정</b>해 협의.</li>
-          <li>아래층 피해·이사비·임대료 등 <b>확대손해는 전액 제외</b>(2023나60102).</li>
-          <li>위 비율은 판례상 감액·분담 사례를 우리 사안에 적용한 <b>협상 목표치</b>이며, 법원의 확정 판단은 아닙니다.</li>
+          <li>가로 막대는 <b>매도인이 실제로 부담하게 된 비율</b>입니다. 왼쪽으로 갈수록 우리에게 유리합니다.</li>
+          <li>50%대(원주지원 <code>2021가단61460</code>, 의정부 <code>2023나208715</code>)가 가장 자주 나오는 구간입니다.</li>
+          <li>100%까지 인정된 <code>2021나71906</code>은 감정이 계약 전 하자로 판단하고 노후 감액을 받아들이지 않은 사례입니다. <b>감정 결과가 사실상 결론을 좌우</b>합니다.</li>
+          <li>이 비율은 우리 사안에 대한 법원의 확정 판단이 아니라 <b>협상 목표를 세우기 위한 참고치</b>입니다.</li>
         </ul>
       </div>
     </div>
   </section>
 
-  <!-- 8 -->
-  <section id="s8">
-    <h2 class="sec"><span class="num">08</span>실무 대응 체크리스트</h2>
+  <!-- 6 -->
+  <section id="s6">
+    <h2 class="sec"><span class="num">06</span>적용 법조 · 법리 요약</h2>
+    <p class="lede">판례 카드에서 뺀 일반 판례들의 법리는 여기에 모았습니다. 실제 사건 유형과 무관하게 <b>법리만</b> 인용하는 것이 정확합니다.</p>
+
+    <div class="tblwrap">
+      <table>
+        <thead>
+          <tr><th>조문</th><th>내용</th><th>우리 사안에서의 쓰임</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="k">집합건물법<br>제2조·제3조</td>
+            <td>전유부분 외의 부분은 공용부분. 옥상·외벽·계단·공용배관은 구조상 공용부분</td>
+            <td>옥상·외벽이 302호 목적물이 아님을 특정</td>
+          </tr>
+          <tr>
+            <td class="k">제6조</td>
+            <td>건물의 설치·보존상 하자로 손해가 생기면 <b>그 하자는 공용부분에 있는 것으로 추정</b></td>
+            <td>원인이 불분명할 때 매도인이 아니라 관리단 쪽으로 추정이 옮겨감</td>
+          </tr>
+          <tr>
+            <td class="k">제12조 제1항</td>
+            <td>공용부분 지분은 전유면적 비율</td>
+            <td>매수인도 자기 지분만큼 부담</td>
+          </tr>
+          <tr>
+            <td class="k">제17조</td>
+            <td>규약에 달리 정한 바 없으면 <b>지분 비율로 공용부분 관리비용 부담</b></td>
+            <td>옥상·외벽 보수비를 매도인 한 사람에게 몰 수 없음</td>
+          </tr>
+          <tr>
+            <td class="k">제23조 제1항</td>
+            <td>구분소유관계가 성립하면 관리단은 <b>당연 설립</b></td>
+            <td>“10세대라 관리단이 없다”는 반론 차단</td>
+          </tr>
+          <tr>
+            <td class="k">민법 제580조</td>
+            <td>매도인 하자담보책임. 매수인이 하자를 알았거나 과실로 몰랐으면 면책</td>
+            <td>고지·인지 항변의 기본 조문</td>
+          </tr>
+          <tr>
+            <td class="k">제582조</td>
+            <td>하자를 안 날부터 <b>6개월</b> 내 권리 행사</td>
+            <td>제척기간 방어(2019가단119036)</td>
+          </tr>
+          <tr>
+            <td class="k">제584조</td>
+            <td>담보책임을 면하는 특약이 있어도 <b>매도인이 알고 고지하지 않은 사실</b>은 면책 못 함</td>
+            <td>특약의 한계 — 우리에게 가장 위험한 조문</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="note">
+      <b>대법원 법리 — 사건은 누수와 무관하지만 법리만 인용합니다.</b>
+      <ul style="margin:8px 0 0;padding-left:20px">
+        <li><b>대법원 1993. 6. 8. 선고 92다32272</b>(외벽 간판 철거 사건) — 외벽 바깥면도 외벽과 일체를 이루는 <b>공용부분</b>.</li>
+        <li><b>대법원 1996. 9. 10. 선고 94다50380</b>(상가 유리벽 출입문 개설 사건) — 외벽이 공용부분이라는 법리 유지.</li>
+        <li><b>대법원 2006. 12. 8. 선고 2006다33340</b>(관리비 사건) — 관리단은 조직행위 없이 구분소유관계 성립만으로 당연 성립.</li>
+        <li><b>대법원 2021. 9. 16. 선고 2016다260882</b>(관리비 사건) — 집합건물법 제17조, 공용부분 관리비용은 지분 비율 부담.</li>
+        <li><b>대법원 1995. 6. 30. 선고 94다23920</b>(등산화 OEM 사건) — 하자담보책임은 무과실책임이라 과실상계는 준용되지 않지만, <b>공평의 원칙상 매수인의 잘못을 참작해 배상 범위를 정해야 하고, 항변 없어도 법원이 직권으로 심리</b>한다. 감액 주장의 뿌리.</li>
+        <li><b>대법원 2000. 1. 18. 선고 98다18506</b>(건축허가 불가 토지 매매 사건) — 하자 존부는 <b>매매계약 성립 시</b>를 기준으로 판단.</li>
+        <li><b>대법원 2003. 6. 27. 선고 2003다20190</b>(표고버섯 종균 사건) — 6개월은 <b>재판 외 권리행사로도 충족</b>되고, “하자를 안 날”은 <b>그 원인이 목적물의 하자임을 안 때</b>.</li>
+        <li><b>대법원 2011. 10. 13. 선고 2011다10266</b> — 하자담보 손해배상청구권에 10년 소멸시효, 목적물 인도 시부터 진행.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 7 -->
+  <section id="s7">
+    <h2 class="sec"><span class="num">07</span>실무 대응 체크리스트</h2>
     <p class="lede">순서대로 진행하면 “매도인 책임 0”에 가장 가깝게 갈 수 있습니다. ①·②가 되면 ③·④는 보조 논리가 됩니다.</p>
 
     <div class="check">
       <div class="item">
         <h3><span class="n">1</span>공용부분 · 402호 원인 분리</h3>
         <ul>
-          <li>누수탐지 결과서에서 <b>옥상·외벽·402호 3개 원인과 각 원인의 기여도</b>를 문장으로 특정해 두십시오. “302호 자체 하자 없음” 문구가 있으면 반드시 확보.</li>
+          <li>누수탐지 결과서에서 <b>옥상·외벽·402호 세 원인과 각 원인의 기여도</b>를 문장으로 특정해 두십시오. “302호 전유부분 자체 하자 없음” 문구가 있으면 반드시 확보.</li>
           <li>탐지 업체에 <b>“302호 전유부분(욕실 배관·방수)은 원인에서 제외”</b>된다는 확인을 서면으로 요청.</li>
-          <li>물이 이동한 경로(402호 → 302호 천장)와 <b>유입 지점</b>을 구분해 도면에 표시. 판례는 유입 지점을 기준으로 봅니다(<code>92다32272</code>).</li>
-          <li>매도 시점 상태 자료(인도 전 사진, 입주자 점검 기록, 관리비 장부)를 모아 <b>“계약 당시 하자 없음”</b>을 입증(<code>98다18506</code>).</li>
-          <li>매수인이 특약을 근거로 전액을 요구하면, 특약은 <b>302호 전유부분 중 매도인이 고지하지 않은 하자</b>로 한정됨을 들어 옥상·외벽(관리단)·402호 원인을 분리(<code>2023가단333678</code>·<code>2016다260882</code>).</li>
+          <li>물이 이동한 경로(402호 → 302호 천장)와 <b>유입 지점</b>을 구분해 도면에 표시. 판례는 유입 지점을 기준으로 봅니다(<code>99가단22374</code>·<code>2021가합100655</code>).</li>
+          <li>옥상 방수·보수 항목을 <b>견적서에서 별도 항목으로 분리</b>하게 하십시오. 매도인에게 그 비용의 지급 의무가 없다는 근거가 됩니다(<code>2021가단61460</code>·<code>2022가단200170</code>).</li>
+          <li>매수인이 특약을 근거로 전액을 요구하면, 특약은 <b>302호 전유부분 중 매도인이 고지하지 않은 하자</b>로 한정됨을 들어 옥상·외벽(관리단)·402호 원인을 분리(<code>2023가단333678</code>·<code>2021가단61460</code>).</li>
         </ul>
       </div>
       <div class="item">
@@ -788,45 +983,82 @@
         <ul>
           <li>10세대 규모라도 <b>관리단은 당연 성립</b>함을 통지(<code>2006다33340</code>·<code>2024다291522</code>). “관리단이 없다”는 답변에는 구분소유관계 성립 사실로 반박.</li>
           <li>보수비 총액이 아니라 <b>전체 세대 면적 대비 지분율</b>로 부담액을 산정해 제시(<code>2016다260882</code>, 집합건물법 제17조).</li>
-          <li>매수인도 구분소유자로서 <b>자기 지분만큼 부담</b>한다는 점을 명시. 매수인에게 “전액 매도인 책임”은 성립하지 않음을 서면으로 회신.</li>
+          <li>원인이 옥상·테라스인데 한 세대만 쓴다고 공용부분이 아니라는 항변은 통하지 않습니다(<code>2022나27891</code>). 매수인도 구분소유자로서 <b>자기 지분만큼 부담</b>함을 서면으로 회신.</li>
         </ul>
       </div>
       <div class="item">
-        <h3><span class="n">3</span>공동불법행위 · 구상권 확보</h3>
+        <h3><span class="n">3</span>고지 범위 · 수리 이력 정리</h3>
         <ul>
-          <li>402호와 관리단이 함께 원인을 제공한 경우 <b>공동불법행위</b>가 성립할 수 있으므로, 우리가 일부 지급하더라도 <b>402호·관리단에 대한 구상권</b>을 명시적으로 유보.</li>
-          <li>합의서·지급 시 <b>“본 지급은 302호 전유부분 원인 부분에 한정되며, 나머지 원인에 대한 구상권은 포기하지 않는다”</b>는 문구 삽입.</li>
-          <li>402호에 보냈던 <b>내용증명(매도 3~4개월 전)</b>을 근거로 402호의 책임 인식·관리 소홀을 주장(<code>2018나11327</code>·<code>2020가단226553</code>).</li>
+          <li>계약 전 <b>무엇을 어디까지 알렸는지</b>(현장 설명, 중개대상물 확인·설명서 기재, 문자)를 시간순으로 정리. 고지한 범위를 넘는 하자만 특약 대상입니다(<code>2024가단587304</code>).</li>
+          <li>402호에 보낸 <b>내용증명(매도 3~4개월 전)</b>과 그 뒤 <b>잔금일까지 누수가 없었다는 자료</b>를 함께 묶으십시오. “수리 후 무탈”은 고지 대상이 아니라는 판결이 있습니다(<code>2024나117468</code>).</li>
+          <li>매도 시점 상태 자료(인도 전 사진, 점검 기록, 관리비 장부, 방수공사 영수증)를 모아 <b>“계약 당시 누수 없음”</b>을 입증(<code>2020가단5093655</code>·<code>2021나213928</code>).</li>
+          <li>누수 흔적을 도배·장판으로 가린 정황이 없는지 스스로 점검. 그런 정황이 있으면 특약도 무력해집니다(<code>2017나23663</code>, 민법 제584조).</li>
         </ul>
       </div>
       <div class="item">
-        <h3><span class="n">4</span>노후 감액 · 확대손해 제외</h3>
+        <h3><span class="n">4</span>금액 깎기 · 청구 항목 걸러내기</h3>
         <ul>
-          <li>건물 노후도(준공 연도, 방수층·실리콘 경과 연수)를 정리해 <b>50~80% 감액</b> 주장(<code>2023나208715</code>·<code>2018가단5101294</code>·<code>94다23920</code>).</li>
-          <li>견적서를 <b>① 302호 내부 보수 ② 아래층·공용 보수 ③ 이사·임대·영업 손실</b>로 분리 요청. ②·③은 매도인 귀책 없으면 제외(<code>2023나60102</code>).</li>
-          <li><b>방수층·실리콘 등 정기 보수 항목</b>은 하자에서 제외됨을 명시(<code>2023나60102</code>).</li>
-          <li>누수 <b>발견일</b>과 매수인의 <b>청구일</b>을 확인해 6개월 제척기간 도과 여부 검토(<code>2003다20190</code>·<code>2019가단119036</code>).</li>
+          <li>건물 노후도(준공 연도, 방수층·실리콘 경과 연수)를 정리해 <b>50~80% 감액</b> 주장(<code>2021가단61460</code>·<code>2023나208715</code>·<code>2023나72687</code>·<code>94다23920</code>).</li>
+          <li>견적서를 <b>① 302호 내부 보수 ② 옥상·외벽 등 공용 보수 ③ 아래층·이사·임대·영업 손실</b>로 분리 요청. ②는 매도인 몫이 아니고, ③은 매도인 귀책 없으면 제외(<code>2021가단61460</code>·<code>2023나60102</code>).</li>
+          <li><b>방수층·실리콘 등 정기 보수 항목</b>은 하자에서 제외됨을 명시(<code>2023나60102</code>). <b>위자료</b>도 대부분 기각됩니다(<code>2022가단200170</code>·<code>2022나27891</code>·<code>2018나11327</code>).</li>
+          <li>누수 <b>발견일</b>과 매수인의 <b>청구일</b>을 확인해 6개월 도과 여부 검토(<code>2019가단119036</code>·<code>2003다20190</code>). 문자·내용증명으로 이미 행사했는지도 함께 확인.</li>
+          <li>합의서·지급 시 <b>“본 지급은 302호 전유부분 원인 부분에 한정되며, 공용부분·402호 원인에 대한 구상권은 포기하지 않는다”</b>는 문구 삽입.</li>
         </ul>
       </div>
+    </div>
+  </section>
+
+  <!-- 8 -->
+  <section id="s8">
+    <h2 class="sec"><span class="num">08</span>인용 시 주의사항</h2>
+    <div class="note">
+      <strong>검증 수준.</strong> 카드에 <b>‘판결문 전문’·‘전문 확인’</b>으로 표시된 판결(99가단22374, 2021가합100655, 2021가단61460, 2021나213928, 2023나208715, 92다32272, 94다50380, 2006다33340, 2016다260882, 94다23920, 2024다291522)은 국가법령정보센터·LBOX 등에서 <b>판결문 본문을 직접 읽고</b> 작성했습니다. 나머지는 사건요약 전문 사이트(엘파인드), 법률신문, 로펌 해설에서 <b>사건번호·선고일·금액·결론을 교차 확인</b>한 것입니다. 어느 쪽이든 <b>법원 제출 서면에 인용하기 전 판결문 원문 대조</b>를 권합니다.
+    </div>
+    <div class="note">
+      <strong>사실관계 우선.</strong> 판례는 사실관계에 따라 결론이 갈립니다. 이 문서의 결론은 “누수 원인이 302호 전유부분이 아니다”라는 전제에 서 있고, 그 전제는 <b>누수탐지 결과서</b>로 뒷받침되어야 합니다. 탐지 결과에 302호 원인이 포함되어 있다면 03·04의 감액·절차 방어로 중심을 옮겨야 합니다.
+    </div>
+    <div class="note">
+      <strong>402호에 책임을 몰아붙이는 논리는 양날입니다.</strong> “물이 떨어진 자리가 아니라 유입 지점이 기준”이라는 법리(99가단22374·2021가합100655)는 302호를 방어하는 데는 유리하지만, 같은 논리로 <b>402호도 원인이 옥상·외벽이면 책임이 없습니다</b>. 매수인에게는 “402호가 책임진다”고 단정하기보다, <b>원인별로 책임 주체가 나뉜다</b>는 구조로 설명하는 편이 안전합니다.
+    </div>
+    <div class="note">
+      <strong>계약 조항 해석.</strong> 특약의 “매도인이 고지하지 않은 부분에 하자가 있을 경우 매도인이 수리해 주기로 한다”는 문구는 <b>매매 목적물인 302호 전유부분</b>의 하자를 전제로 하며, 옥상·외벽 같은 <b>공용부분</b>이나 <b>402호 전유부분</b>의 하자까지 매도인이 단독 부담한다는 취지가 아닙니다(<code>2023가단333678</code>·<code>2021가단61460</code>). 다만 문구가 “고지 여부”를 기준으로 쓰여 있어 넓게 해석될 여지가 있으므로(<code>2021가단248649</code>), <b>302호 전유부분에 관해 무엇을 고지했는지</b>를 자료로 남기고 특약 원문 확인과 변호사 검토를 거치십시오.
     </div>
   </section>
 
   <!-- 9 -->
   <section id="s9">
-    <h2 class="sec"><span class="num">09</span>인용 시 주의사항</h2>
-    <div class="note">
-      <b>사건번호 확인.</b> 이 문서의 판례 중 <b>사건번호·선고일이 “미확인”으로 표시된 항목</b>(수원지법 성남지원 사안, 서울북부지법 2026. 3. 평석 사안, 청주지법 제2민사부 사안, 서울중앙지법 2020가단5093655)은 보도·평석을 통해 확인된 내용으로, 판결문 원문 대조 전입니다. <b>상대방에게 보내는 서면이나 법원 제출 자료에 인용할 때는 사건번호를 확인한 뒤 사용</b>하십시오.
+    <h2 class="sec"><span class="num">09</span>이번에 제외한 판례</h2>
+    <p class="lede">실제 사건 유형을 확인한 결과 <b>누수와 무관</b>하거나, 사건번호를 확인할 수 없어 <b>본문 판례 카드에서 뺀</b> 항목입니다. 법리만 위 06에 옮겼습니다.</p>
+
+    <div class="tblwrap">
+      <table>
+        <thead>
+          <tr><th>사건번호</th><th>확인된 실제 사건</th><th>처리</th></tr>
+        </thead>
+        <tbody>
+          <tr><td class="k">92다32272</td><td>건물 외벽에 붙은 <b>간판 철거</b> 청구(외벽이 공용부분인지가 쟁점)</td><td>카드 제외 · 외벽 공용부분 법리만 인용</td></tr>
+          <tr><td class="k">94다50380</td><td>상가 1층 <b>유리벽에 개별 출입문</b>을 낸 행위의 손해배상</td><td>카드 제외 · 외벽 공용부분 법리만 인용</td></tr>
+          <tr><td class="k">2006다33340</td><td><b>관리비</b> 청구 및 관리인 선임 결의(서면결의)</td><td>카드 제외 · 관리단 당연 설립 법리만 인용</td></tr>
+          <tr><td class="k">2016다260882</td><td><b>관리비</b>(전유부분·공용부분) 청구</td><td>카드 제외 · 제17조 지분 부담 법리만 인용</td></tr>
+          <tr><td class="k">94다23920</td><td><b>등산화 OEM 납품</b> 하자</td><td>카드 제외 · 감액(공평 원칙) 법리만 인용</td></tr>
+          <tr><td class="k">98다18506</td><td><b>건축허가를 받을 수 없는 토지</b> 매매</td><td>카드 제외 · 계약 성립 시 기준 법리만 인용</td></tr>
+          <tr><td class="k">2003다20190</td><td><b>표고버섯 종균</b> 발아 불량</td><td>카드 제외 · 6개월 기간 법리만 인용</td></tr>
+          <tr><td class="k">수원지법 2024나69197</td><td>1997년 아파트 온수배관 파열 누수(실제 누수 사건)</td><td><b>지시에 따라 제외 유지</b></td></tr>
+          <tr><td class="k">수원지법 성남지원<br>(사건번호 미확인)</td><td>확인 불가(보도로만 소개된 60% 감액 사례)</td><td>삭제</td></tr>
+          <tr><td class="k">서울북부지법<br>(사건번호 미확인)</td><td>확인 불가(2026. 3. 평석 소개 사례)</td><td>삭제</td></tr>
+          <tr><td class="k">청주지법 제2민사부<br>(사건번호 미확인)</td><td>확인 불가(보도 수준)</td><td>삭제</td></tr>
+          <tr><td class="k">수원지법 안양지원<br>2022가합103○○○</td><td>사건번호 뒷자리 비공개, 원문·요약 모두 미확인</td><td>삭제</td></tr>
+        </tbody>
+      </table>
     </div>
+
     <div class="note">
-      <b>사실관계 우선.</b> 판례는 사실관계에 따라 결론이 갈립니다. 이 문서의 결론은 “누수 원인이 302호 전유부분이 아니다”라는 전제에 서 있으며, 그 전제는 <b>누수탐지 결과서</b>로 뒷받침되어야 합니다. 탐지 결과에 302호 원인이 포함되어 있다면 05·06의 감액·절차 방어로 중심을 옮겨야 합니다.
-    </div>
-    <div class="note">
-      <b>계약 조항 해석.</b> 특약의 “매도인이 고지하지 않은 부분에 하자가 있을 경우 매도인이 수리해 주기로 한다”는 문구는 <b>매매 목적물인 302호 전유부분</b>의 하자를 전제로 하며, 옥상·외벽 같은 <b>공용부분</b>이나 <b>402호 전유부분</b>의 하자까지 매도인이 단독으로 수리·부담한다는 취지가 아닙니다(<code>2023가단333678</code>: 공용부분 원인 누수는 매매 목적물 자체의 하자가 아님, <code>2016다260882</code>: 공용부분 보수는 구분소유자 전원이 지분 부담). 다만 특약이 “고지 여부”를 기준으로 쓰여 있으므로, <b>302호 전유부분에 관해 매도인이 무엇을 고지했는지</b>(현장 설명, 계약서 기재, 수리 이력)를 자료로 남겨야 하고, 문언이 넓게 해석될 여지가 있으면 특약 원문 확인과 변호사 검토가 필요합니다.
+      <b>참고 — 삭제한 미확인 사례의 자리는 이미 검증된 판례로 채웠습니다.</b> 60%·70%·80% 감액은 <code>2024가단106878</code>·<code>2018가단5101294</code>·<code>2023나72687</code>이, 옥상 원인 감액은 <code>2021가단61460</code>이 각각 실제 사건번호와 함께 뒷받침하므로, 사건번호 없는 보도 사례를 인용할 필요가 없어졌습니다.
     </div>
   </section>
 
   <footer>
-    내부 검토용 자료 · 2026. 12. 17. 작성<br>
+    내부 검토용 자료 · 2026. 12. 17. 작성 · 같은 날 판례 전수 웹 검증 후 재구성(카드 23건)<br>
     이 문서는 판례 조사 결과를 정리한 참고자료이며 법률 자문이 아닙니다. 실제 통지·합의·소송 단계에서는 변호사 검토를 거치십시오.
   </footer>
 
